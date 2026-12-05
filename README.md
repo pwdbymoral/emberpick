@@ -1,7 +1,7 @@
 # Emberpick: an ad-free Fire TV launcher with recommendations
 
 [![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/pwdbymoral/emberpick)](https://github.com/pwdbymoral/emberpick/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/vinimvarjao/emberpick)](https://github.com/vinimvarjao/emberpick/releases/latest)
 
 **Emberpick is a free, open-source replacement home screen for Amazon Fire TV and Fire TV
 Stick. It has no advertising rows and no auto-playing trailers, and it takes over the Home
@@ -20,7 +20,7 @@ undoable. English · [Português (Brasil)](README.pt-BR.md)
 | **Recommendations** | Rate titles, get picks with a reason ("Because you loved …"); a *Together* profile blends two people |
 | **Where to watch** | Shows which of **your installed apps** has a title, and what else carries it |
 | **Languages** | English, Português (Brasil), Français, Deutsch, Español, 繁體中文 |
-| **Install** | Sideload `emberpick.apk` from the [latest release](https://github.com/pwdbymoral/emberpick/releases/latest) |
+| **Install** | Sideload `emberpick.apk` from the [latest release](https://github.com/vinimvarjao/emberpick/releases/latest) |
 
 ## What does Emberpick do?
 
@@ -140,7 +140,7 @@ apps you installed).
 
 ## Install
 
-Download `emberpick.apk` from the [latest release](https://github.com/pwdbymoral/emberpick/releases/latest)
+Download `emberpick.apk` from the [latest release](https://github.com/vinimvarjao/emberpick/releases/latest)
 and sideload it: `adb install emberpick.apk` from a computer, or the Downloader app on the
 TV. When its home screen comes up, the app checks that release page (at most once a day,
 and never in [Simple mode](#setting-it-up-for-someone-else)) and shows a new version once,
@@ -368,7 +368,7 @@ app's window is drawn.
 ## Building
 
 Only needed if you want to build the app from source; to use Emberpick, install the signed
-`emberpick.apk` from the [releases](https://github.com/pwdbymoral/emberpick/releases/latest).
+`emberpick.apk` from the [releases](https://github.com/vinimvarjao/emberpick/releases/latest).
 No Gradle, no dependencies, under ten seconds:
 
 ```sh

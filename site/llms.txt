@@ -7,9 +7,9 @@
 - [Português (Brasil)](https://emberpick.forjacorp.com/pt-br/): mesma página em português
 
 ## Project
-- [Source code](https://github.com/pwdbymoral/emberpick): GitHub repository
-- [Latest release (APK)](https://github.com/pwdbymoral/emberpick/releases/latest)
-- [Security and data handling](https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md): which external services the app contacts
+- [Source code](https://github.com/vinimvarjao/emberpick): GitHub repository
+- [Latest release (APK)](https://github.com/vinimvarjao/emberpick/releases/latest)
+- [Security and data handling](https://github.com/vinimvarjao/emberpick/blob/main/SECURITY.md): which external services the app contacts
 
 ## Author
 - [Vinícius Varjão](https://vinimvarjao.forjacorp.com/en): website, bio and contact

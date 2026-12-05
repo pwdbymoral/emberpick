@@ -1,7 +1,7 @@
 # Emberpick: launcher para Fire TV sem anúncios e com recomendações
 
 [![Licença: GPL-3.0-or-later](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0--or--later-blue.svg)](LICENSE)
-[![Última versão](https://img.shields.io/github/v/release/pwdbymoral/emberpick)](https://github.com/pwdbymoral/emberpick/releases/latest)
+[![Última versão](https://img.shields.io/github/v/release/vinimvarjao/emberpick)](https://github.com/vinimvarjao/emberpick/releases/latest)
 
 **O Emberpick é uma tela inicial gratuita e de código aberto para Amazon Fire TV e Fire TV
 Stick. Não tem fileiras de anúncios nem trailers que começam sozinhos, e assume o botão
@@ -22,7 +22,7 @@ pode ser desfeito. [English](README.md) · Português (Brasil)
 | **Recomendações** | Avalie títulos e receba sugestões com o motivo ("Porque você amou …"); o perfil *Juntos* combina duas pessoas |
 | **Onde assistir** | Mostra quais **dos seus apps instalados** têm o título, e onde mais ele está |
 | **Idiomas** | Português (Brasil), English, Français, Deutsch, Español, 繁體中文 |
-| **Instalação** | Instale `emberpick.apk` da [última versão](https://github.com/pwdbymoral/emberpick/releases/latest) |
+| **Instalação** | Instale `emberpick.apk` da [última versão](https://github.com/vinimvarjao/emberpick/releases/latest) |
 
 ## O que o Emberpick faz?
 
@@ -78,7 +78,7 @@ o *onde assistir*. O [SECURITY.md](SECURITY.md) lista o que cada serviço vê.
 
 ## Instalação e configuração
 
-Baixe `emberpick.apk` da [última versão](https://github.com/pwdbymoral/emberpick/releases/latest)
+Baixe `emberpick.apk` da [última versão](https://github.com/vinimvarjao/emberpick/releases/latest)
 e instale por `adb install emberpick.apk` ou pelo app Downloader. A configuração do botão
 Home, o debloat, a remoção e a compilação estão detalhados, em inglês, no
 [README principal](README.md#install).

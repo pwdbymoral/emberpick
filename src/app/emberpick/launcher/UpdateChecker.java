@@ -42,7 +42,7 @@ public final class UpdateChecker {
     private static final String TAG = "Emberpick";
 
     /** owner/repo. One line to change if distribution moves to a dedicated releases repo. */
-    static final String REPO = "pwdbymoral/emberpick";
+    static final String REPO = "vinimvarjao/emberpick";
 
     private static final String API =
             "https://api.github.com/repos/" + REPO + "/releases/latest";
