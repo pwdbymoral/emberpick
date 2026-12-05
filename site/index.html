@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101816">
+  <title>Emberpick — tela inicial open source para Fire TV</title>
+  <meta name="description" content="Uma tela inicial open source para Amazon Fire TV: sem anúncios, com recomendações locais, busca de onde assistir e ferramentas reversíveis. GPL-3.0-or-later.">
+  <link rel="canonical" href="https://emberpick.forjacorp.com/">
+  <link rel="alternate" hreflang="x-default" href="https://emberpick.forjacorp.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://emberpick.forjacorp.com/">
+  <meta property="og:title" content="Emberpick — open-source home screen for Fire TV">
+  <meta property="og:description" content="A quieter, open-source home screen for Fire TV. No ads. Recommendations stay on your TV.">
+  <meta property="og:image" content="https://emberpick.forjacorp.com/screenshots/home.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Emberpick",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Fire OS 5 and later (Android 5.1+)",
+    "description": "A free, open-source replacement home screen for Amazon Fire TV and Fire TV Stick, with recommendations, where-to-watch lookup, debloating tools and TV health checks.",
+    "url": "https://emberpick.forjacorp.com/",
+    "downloadUrl": "https://github.com/pwdbymoral/emberpick/releases/latest",
+    "license": "https://github.com/pwdbymoral/emberpick/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #e9eee9;
+      --muted: #aab7ae;
+      --base: #101816;
+      --panel: #18221e;
+      --line: #34423a;
+      --ember: #ff9d54;
+      --lime: #c4df91;
+      --width: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--base);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: var(--lime); text-underline-offset: .22em; }
+    a:hover { color: var(--ember); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; border-radius: 2px; }
+    .wrap { width: min(var(--width), calc(100% - 48px)); margin-inline: auto; }
+    .skip { position: absolute; left: 12px; top: -80px; z-index: 2; padding: 10px 14px; background: var(--ink); color: var(--base); }
+    .skip:focus { top: 12px; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { color: var(--ink); font-size: 1.12rem; font-weight: 750; letter-spacing: -.04em; text-decoration: none; }
+    .wordmark span { color: var(--ember); }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; font-size: .91rem; }
+    nav a { color: var(--muted); }
+    main { overflow: hidden; }
+    .hero { padding-block: clamp(54px, 9vw, 112px) 76px; }
+    .hero-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: clamp(34px, 6vw, 84px); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 10ch; margin-bottom: 22px; font-size: clamp(3.3rem, 7.5vw, 6.4rem); line-height: .96; letter-spacing: -.075em; font-weight: 760; }
+    h1 .fire { color: var(--ember); }
+    .lead { max-width: 38rem; color: #c7d0c9; font-size: clamp(1.05rem, 1.7vw, 1.24rem); line-height: 1.65; }
+    .lead + .lead { margin-top: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; padding: 11px 19px; background: var(--ember); color: #20170f; font-weight: 750; text-decoration: none; border-radius: 3px; }
+    .button:hover { background: #ffc087; color: #20170f; }
+    .quiet-link { color: var(--ink); }
+    .facts { margin-top: 30px; color: var(--muted); font-size: .9rem; }
+    .facts strong { color: var(--ink); font-weight: 600; }
+    figure { margin: 0; position: relative; }
+    figure::before { content: ""; position: absolute; inset: 7% -6% -7% 8%; border: 1px solid #52664f; pointer-events: none; }
+    figure img { position: relative; display: block; width: 100%; height: auto; border: 1px solid #546259; box-shadow: 14px 14px 0 #25332c; }
+    figcaption { position: relative; margin-top: 12px; color: var(--muted); font-size: .84rem; }
+    .rule { border-top: 1px solid var(--line); }
+    section.content { padding-block: 74px; }
+    .section-head { display: grid; grid-template-columns: .75fr 1.25fr; gap: 40px; align-items: start; margin-bottom: 38px; }
+    h2 { max-width: 14ch; margin-bottom: 0; font-size: clamp(2.1rem, 4.5vw, 3.7rem); line-height: 1.06; letter-spacing: -.06em; }
+    .section-head p { max-width: 42rem; color: var(--muted); margin-bottom: 0; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .feature { padding: 25px 26px 8px 0; }
+    .feature + .feature { border-left: 1px solid var(--line); padding-left: 26px; }
+    h3 { margin-bottom: 8px; font-size: 1.08rem; }
+    .feature p { color: var(--muted); font-size: .95rem; }
+    .privacy { background: #18221e; }
+    .privacy-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 40px; }
+    .privacy-copy { max-width: 44rem; color: #c7d0c9; }
+    .privacy-copy p:last-child { margin-bottom: 0; }
+    .faq { max-width: 850px; }
+    .faq h2 { margin-bottom: 28px; }
+    details { border-top: 1px solid var(--line); padding: 18px 0; }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary { display: flex; justify-content: space-between; gap: 18px; cursor: pointer; font-weight: 650; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; flex: 0 0 auto; color: var(--ember); font-size: 1.3rem; line-height: 1.3; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 68ch; margin: 13px 35px 0 0; color: var(--muted); }
+    .closing { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; }
+    .closing h2 { max-width: 12ch; }
+    .closing p { max-width: 40rem; color: var(--muted); margin: 14px 0 0; }
+    footer { border-top: 1px solid var(--line); padding-block: 24px 34px; color: var(--muted); font-size: .87rem; }
+    .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .foot p { margin: 0; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(var(--width), calc(100% - 34px)); }
+      .nav { min-height: 68px; align-items: flex-start; padding-block: 18px; }
+      nav { justify-content: flex-end; gap: 8px 14px; }
+      .hero { padding-top: 54px; }
+      .hero-grid, .section-head, .privacy-grid { grid-template-columns: 1fr; gap: 34px; }
+      h1 { max-width: 9ch; font-size: clamp(3.2rem, 15vw, 5.3rem); }
+      figure { max-width: 650px; }
+      section.content { padding-block: 58px; }
+      .features { grid-template-columns: 1fr; }
+      .feature, .feature + .feature { padding: 21px 0 2px; border-left: 0; border-top: 1px solid var(--line); }
+      .feature:first-child { border-top: 0; }
+    }
+    @media (max-width: 440px) {
+      .nav { flex-direction: column; gap: 8px; }
+      nav { justify-content: flex-start; }
+      .hero-actions { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo / Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="wordmark" href="#top" aria-label="Emberpick, início / Emberpick, home">ember<span>pick</span></a>
+      <nav aria-label="Navegação principal / Main navigation">
+        <a href="#recursos">Recursos / Features</a>
+        <a href="#dados">Dados / Data</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/pwdbymoral/emberpick">Código / Source</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div id="top" class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <h1>Uma TV.<br>Menos <span class="fire">ruído.</span></h1>
+          <p class="lead">Uma tela inicial open source para Fire TV. Seus apps e entradas, sem anúncios nem trailers que começam sozinhos. Recomendações e listas ficam na TV.</p>
+          <p class="lead" lang="en">An open-source home screen for Fire TV. Your apps and inputs, without ads or autoplay trailers. Recommendations and lists stay on your TV.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://github.com/pwdbymoral/emberpick/releases/latest">Baixar APK / Get the APK</a>
+            <a class="quiet-link" href="https://github.com/pwdbymoral/emberpick">Explorar o código / Browse source</a>
+          </div>
+          <p class="facts"><strong>GPL-3.0-or-later</strong> · grátis / free · sem root / no root · Fire OS 5+</p>
+        </div>
+        <figure>
+          <img src="/screenshots/home.jpg" width="800" height="450" alt="Tela inicial Emberpick na Fire TV: apps, recomendações, lista Para ver depois e Para rever, sem anúncios. / Emberpick home screen on Fire TV: apps, recommendations, Watch later and Rewatch lists, without ads." fetchpriority="high">
+          <figcaption>A tela inicial do Emberpick / The Emberpick home screen</figcaption>
+        </figure>
+      </div>
+    </div>
+    <section id="recursos" class="content rule">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Mais que um launcher.</h2>
+          <p>Sem conta e sem root. O Emberpick combina uma tela inicial substituta com descoberta de títulos e ferramentas de manutenção da Fire TV. / No account or root required. Emberpick combines a replacement home screen with title discovery and Fire TV maintenance tools.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <h3>Uma tela inicial sua / A home screen of your own</h3>
+            <p>Abra seus apps, HDMI e Composite. O botão Home pode abrir o Emberpick; a configuração exige ADB. / Open your apps, HDMI and Composite inputs. Home can open Emberpick; setup requires ADB.</p>
+          </article>
+          <article class="feature">
+            <h3>Escolha o que assistir / Find something to watch</h3>
+            <p>Avalie títulos para receber sugestões com contexto, pesquise onde estão disponíveis e organize listas. / Rate titles for recommendations with a reason, look up where they stream and keep watch lists.</p>
+          </article>
+          <article class="feature">
+            <h3>Ferramentas reversíveis / Reversible tools</h3>
+            <p>Desative pacotes Amazon selecionados sem desinstalá-los e consulte a saúde da TV. O que o Emberpick desativa pode ser reativado. / Disable selected Amazon packages without uninstalling them and inspect TV health. Anything Emberpick disables can be re-enabled.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="dados" class="content privacy rule">
+      <div class="wrap privacy-grid">
+        <h2>O que fica na TV, fica na TV.</h2>
+        <div class="privacy-copy">
+          <p>Avaliações, listas e buscas são armazenadas no aparelho. Não é preciso criar uma conta e o app não inclui analytics. Para catálogo, imagens e disponibilidade, o Emberpick consulta serviços externos: Cinemeta, Metahub e a API não oficial do JustWatch. Uma chave TMDB é opcional.</p>
+          <p lang="en">Ratings, lists and searches are stored on the device. There is no account and the app includes no analytics. The app contacts external services for catalogue, artwork and availability: Cinemeta, Metahub and JustWatch’s unofficial API. A TMDB key is optional.</p>
+          <p><a href="https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md">Leia o que cada serviço recebe / See what each service can access</a></p>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="content rule">
+      <div class="wrap faq">
+        <h2>Perguntas frequentes / FAQ</h2>
+        <details>
+          <summary>Em quais aparelhos funciona? / Which devices does it support?</summary>
+          <p>Fire TV Sticks e TVs Fire TV Edition com Android 5.1 / Fire OS 5 ou posterior. Alguns aparelhos foram testados; outros são esperados, mas não verificados. Consulte a <a href="https://github.com/pwdbymoral/emberpick/blob/main/README.md#device-testing">lista de testes / device test list</a>.</p>
+        </details>
+        <details>
+          <summary>Precisa de root? / Does it require root?</summary>
+          <p>Não. A configuração usa ADB, pela própria TV ou por um computador. O botão Home precisa dessa configuração; sem ela, o Emberpick ainda pode ser aberto como um app. / No. Setup uses ADB, from the TV itself or a computer. The Home button needs this setup; without it, Emberpick can still be opened like an app.</p>
+        </details>
+        <details>
+          <summary>Minhas avaliações saem da TV? / Do my ratings leave the TV?</summary>
+          <p>As avaliações, listas e buscas ficam no aparelho. O app não tem conta nem analytics. Consultas de catálogo, imagens e disponibilidade vão aos serviços externos descritos em <a href="https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md">SECURITY.md</a>. / Ratings, lists and searches stay on device. The app has no account or analytics. Catalogue, artwork and availability requests go to the external services listed in SECURITY.md.</p>
+        </details>
+        <details>
+          <summary>É possível desfazer o debloat? / Can I undo debloating?</summary>
+          <p>Sim. Os pacotes são desativados, não desinstalados, e podem ser reativados no Emberpick. Antes de remover o app, reative o que ele desativou. / Yes. Packages are disabled, not uninstalled, and can be re-enabled in Emberpick. Re-enable anything it disabled before uninstalling the app.</p>
+        </details>
+        <details>
+          <summary>Como instalo ou compilo? / How do I install or build it?</summary>
+          <p>Baixe o APK assinado na <a href="https://github.com/pwdbymoral/emberpick/releases/latest">última versão / latest release</a>. O código-fonte e os passos para compilar estão no <a href="https://github.com/pwdbymoral/emberpick">GitHub</a>. / Download the signed APK from the latest release. Source code and build steps are on GitHub.</p>
+        </details>
+      </div>
+    </section>
+    <section class="content rule">
+      <div class="wrap closing">
+        <div>
+          <h2>Leia, teste, contribua. / Read it. Try it. Contribute.</h2>
+          <p>Emberpick é software livre sob GPL-3.0-or-later, independente e sem vínculo com a Amazon. / Emberpick is free software under GPL-3.0-or-later, independent and unaffiliated with Amazon.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/pwdbymoral/emberpick/releases/latest">Última versão / Latest release</a>
+          <a class="quiet-link" href="https://forjacorp.com/bio">Forja Corp. / About</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <p>Emberpick · GPL-3.0-or-later · Projeto independente / Independent project</p>
+      <div class="foot-links">
+        <a href="https://github.com/pwdbymoral/emberpick">GitHub</a>
+        <a href="https://github.com/pwdbymoral/emberpick/blob/main/LICENSE">Licença / License</a>
+        <a href="https://forjacorp.com/bio">Forja Corp.</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
