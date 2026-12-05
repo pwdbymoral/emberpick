@@ -39,7 +39,9 @@ undoable. English · [Português (Brasil)](README.pt-BR.md)
 - **Checks the TV's health:** animation speed, ad-tracking settings, the screensaver, which
   Amazon telemetry packages are running, free memory and storage.
 
-<img src="screenshots/styles.jpg" alt="Six pictures of Emberpick on one Fire TV Stick. Top row, the Dock design over three built-in landscapes. Bottom row: Dock over a plain colour, then the Classic design over a deep-sea colour and over a photo of the Alps.">
+<img src="screenshots/home.jpg" alt="Emberpick home screen on a Fire TV Stick: the user's apps in one row, then a Recommended for you row, a Watch later row and a To rewatch row, with Search, Explore and Fire TV buttons at the top. No ads." width="800">
+
+Emberpick on a Fire TV Stick (Portuguese interface; it follows the TV's language).
 
 ## How do the recommendations work?
 
@@ -57,6 +59,8 @@ Discover is built into the launcher; it needs no other app and no account.
    (trending or for you), as a list or as thumbnails.
 5. **Lists.** *To watch later* and *To rewatch* (what you rated Loved or Liked) sit on the
    home screen next to the picks. A switch turns the home screen's own requests off.
+
+<img src="screenshots/title.jpg" alt="A title page in Emberpick: synopsis, a button that says which of your apps has it (Netflix, subscription), trailer, rating buttons and the reason it was suggested." width="400"> <img src="screenshots/explore.jpg" alt="Explore in Emberpick: filters for kind, genre, order and layout, then a list of suggested titles with the reason under each one." width="400">
 
 Titles come from Cinemeta (the Stremio catalogue) and pictures from Metahub. *Where to watch*
 comes from JustWatch's **unofficial** API, so it can break without notice; when it does, TMDB
@@ -102,6 +106,8 @@ takes over if you give it a key. TMDB is optional: save a free key in
 - **[Simple mode](#setting-it-up-for-someone-else)** for a TV you set up for someone else:
   Settings is out of sight, nothing can be hidden by accident, and there are no update
   pop-ups.
+
+<img src="screenshots/settings.jpg" alt="Emberpick's settings panel over the home screen: home screen layout, background, language and Simple mode." width="400"> <img src="screenshots/tv-health.jpg" alt="TV Health in Emberpick showing the Home-button redirect as active." width="400">
 
 ## Device testing
 
