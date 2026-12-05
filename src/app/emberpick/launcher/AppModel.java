@@ -114,7 +114,7 @@ public final class AppModel {
     public static int columns(Context c) { return Prefs.columns(c); }
 
     /** Cell size depends on the column count, so a change must invalidate it. */
-    public static void invalidateMetrics() { cellW = 0; cellH = 0; }
+    public static void invalidateMetrics() { cellW = 0; cellH = 0; metricsKey = ""; }
     private static final int MARGIN_DP = 32;
     private static final int GAP_DP = 16;
     private static final int ICON_PX = 96;
@@ -168,6 +168,8 @@ public final class AppModel {
     private static boolean loaded = false;
     private static String lastSignature = "";
     private static int cellW = 0, cellH = 0;
+    /** What cellW was worked out from; a different value means it is stale, whoever changed it. */
+    private static String metricsKey = "";
 
     private AppModel() { }
 
@@ -213,11 +215,14 @@ public final class AppModel {
     public static int cellH(Context c) { metrics(c); return cellH; }
 
     private static void metrics(Context c) {
-        if (cellW > 0) return;
         DisplayMetrics dm = c.getResources().getDisplayMetrics();
         int margin = dp(c, MARGIN_DP);
         int gap = dp(c, gapDp(c));
         int cols = Prefs.columns(c);
+        // The setting can change without anyone calling invalidateMetrics, so compare what it came from.
+        String key = dm.widthPixels + ":" + margin + ":" + gap + ":" + cols;
+        if (cellW > 0 && key.equals(metricsKey)) return;
+        metricsKey = key;
         cellW = (dm.widthPixels - 2 * margin - (cols - 1) * gap) / cols;
         if (cellW <= 0) cellW = dp(c, 136);
         cellH = cellW * 9 / 16;
@@ -510,6 +515,8 @@ public final class AppModel {
         // The dock design names its tiles on their art, so a change of design redraws it.
         parts.add("dock:" + Prefs.dockLayout(c));
         parts.add("compact:" + Prefs.compact(c));
+        // Tiles are drawn at the cell size, so a new column count redraws them.
+        parts.add("cell:" + cellW(c));
         try {
             PackageManager pm = c.getPackageManager();
             String[] cats = { Intent.CATEGORY_LEANBACK_LAUNCHER, Intent.CATEGORY_LAUNCHER };
