@@ -84,8 +84,8 @@ Home, o debloat, a remoção e a compilação estão detalhados, em inglês, no
 Os recursos daqui (Descobrir, recomendações, perfis e o próprio launcher) foram usados todo dia
 pelo mantenedor na própria Fire TV, da configuração ao uso diário, antes da troca de nome. A
 0.1.0 é esse mesmo código com novo nome, pacote (`app.emberpick.launcher`) e chave de assinatura;
-essa versão renomeada foi compilada, assinada e conferida, mas ainda não foi reinstalada e
-rodada numa TV. O ranking também tem um teste de repetição (`tools/TestForYou.java`).
+essa versão renomeada está instalada na Fire TV Stick do mantenedor (`AFTSSS`, Fire OS 7.7.1.8),
+com o serviço do botão Home ligado, mas ainda teve pouco uso com o novo nome. O ranking também tem um teste de repetição (`tools/TestForYou.java`).
 
 O código do launcher, do botão Home, do Debloat e da configuração vem do projeto de que o
 Emberpick deriva; a tabela de aparelhos, em [Device testing](README.md#device-testing), é o que

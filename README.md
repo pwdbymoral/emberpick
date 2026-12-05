@@ -108,15 +108,16 @@ takes over if you give it a key. TMDB is optional: save a free key in
 The features here, including Discover, recommendations, profiles and the launcher itself, were
 used daily by the maintainer on their own Fire TV before the project was renamed, from setup
 to everyday use. Emberpick 0.1.0 is that same code under a new name, package id (`app.emberpick.launcher`)
-and signing key; that renamed build has been compiled, signed and checked, but not yet reinstalled
-and re-run on a TV. The recommendation ranking also has a replay test (`tools/TestForYou.java`).
+and signing key; that renamed build is installed on the maintainer's Fire TV Stick (first row below) with the
+Home-button service switched on, but has had little use yet under the new name. The recommendation ranking also has a replay test (`tools/TestForYou.java`).
 
 The launcher, Home-button, Debloat and setup code come from the project Emberpick is derived
-from (see [Origin and credits](#origin-and-credits)). The table below is the testing reported
+from (see [Origin and credits](#origin-and-credits)). The other rows are the testing reported
 there, on real hardware.
 
-| Device | Model | Fire OS | Reported there |
+| Device | Model | Fire OS | Verified |
 |---|---|---|---|
+| Amazon Fire TV Stick (maintainer's own) | `AFTSSS` | 7.7.1.8 (Android 9) | Maintainer: daily use of every feature before the rename. Emberpick 0.1.0 installed and its Home-button service enabled, checked over ADB; little use yet under the new name |
 | Insignia F30-Series Fire TV Edition | `AFTDCT31` | 7.7.1.5 | Everything: launcher, Home button, HDMI/Composite tiles, Settings, TV Health, Debloat, and setup without a computer |
 | Amazon Fire TV Stick | `AFTSSS` | 7.7.1.6 | Setup without a computer: key approval, permissions, automatic shutdown of the tunnel |
 | Amazon Fire TV Stick 4K (2nd gen) | `AFTKM` | 8.1.8.5 | User report: Home button, Debloat, several reboots, a background photo sent from a computer |
