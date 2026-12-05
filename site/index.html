@@ -19,7 +19,10 @@
   <meta property="og:description" content="A quieter, open-source home screen for Amazon Fire TV: no ads, recommendations stored on the TV, where-to-watch lookup and reversible debloating. GPL-3.0-or-later.">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="pt_BR">
-  <meta property="og:image" content="https://emberpick.forjacorp.com/screenshots/home.jpg">
+  <meta property="og:image" content="https://emberpick.forjacorp.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://emberpick.forjacorp.com/og.png">
   <meta property="og:image:alt" content="Emberpick home screen on Fire TV: apps, recommendations, Watch later and Rewatch lists, without ads.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Emberpick", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Fire OS 5 and later (Android 5.1+)", "description": "A quieter, open-source home screen for Amazon Fire TV: no ads, recommendations stored on the TV, where-to-watch lookup and reversible debloating. GPL-3.0-or-later.", "url": "https://emberpick.forjacorp.com/", "inLanguage": "en", "downloadUrl": "https://github.com/pwdbymoral/emberpick/releases/latest", "codeRepository": "https://github.com/pwdbymoral/emberpick", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "image": "https://emberpick.forjacorp.com/screenshots/home.jpg", "author": {"@type": "Person", "name": "Vinícius Varjão", "url": "https://vinimvarjao.forjacorp.com/", "sameAs": ["https://github.com/pwdbymoral", "https://www.linkedin.com/in/vinimvarjao/"]}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
@@ -127,6 +130,13 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   
     .lang { border:1px solid var(--line); border-radius:999px; padding:4px 12px; text-decoration:none; }
+
+    .cmd { position:relative; margin:14px 0 22px; }
+    .cmd pre { margin:0; padding:44px 18px 16px; overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--panel); font:0.88rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink); }
+    .cmd .copy { position:absolute; top:8px; right:8px; padding:5px 11px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); font:inherit; font-size:.8rem; cursor:pointer; }
+    .install-body h3 { margin:26px 0 4px; font-size:1.05rem; }
+    .install-body p { max-width:46rem; }
+    .shot { margin:0; } .shot img { display:block; width:100%; height:auto; border-radius:12px; box-shadow:0 20px 55px #14241a2e; }
 </style>
 </head>
 <body>
@@ -134,7 +144,7 @@
   <header>
     <div class="wrap nav">
       <a class="wordmark" href="#top" aria-label="Emberpick, home">ember<span>pick</span></a>
-      <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#data">Data</a><a href="#faq">FAQ</a><a href="https://github.com/pwdbymoral/emberpick">Source</a><a class="lang" href="https://emberpick.forjacorp.com/pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
+      <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#data">Data</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/pwdbymoral/emberpick">Source</a><a class="lang" href="https://emberpick.forjacorp.com/pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
     </div>
   </header>
   <main id="main">
@@ -167,6 +177,24 @@
         <div class="privacy-copy"><p>Ratings, lists and searches are stored on the device. There is no account and the app includes no analytics. The app contacts external services for catalogue, artwork and availability: Cinemeta, Metahub and JustWatch’s unofficial API. A TMDB key is optional.</p><p><a href="https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md">See what each service can access</a></p></div>
       </div>
     </section>
+        <section id="install" class="content rule install-body">
+      <div class="wrap">
+        <div class="section-head"><h2>Install</h2><p>Sideload the APK, then switch on the Home button over ADB. Without that last step Emberpick still works as an app you open yourself.</p></div>
+        <h3>Before you start</h3><p>You need a Fire TV or Fire TV Stick (Fire OS 5 or later), and a computer with <code>adb</code>. Turn on <strong>ADB debugging</strong> under Settings → My Fire TV → Developer options. If Developer options is missing, open My Fire TV → About and press Select on the device name seven times. Your TV's address is shown on the Commands page in the app.</p>
+        <h3>1. Install the app</h3><p>Download <code>emberpick.apk</code> from the <a href="https://github.com/pwdbymoral/emberpick/releases/latest">latest release</a> into the current folder, then:</p>
+        <div class="cmd"><button type="button" class="copy" data-copy>Copy</button><pre><code>adb connect &lt;your TV&#x27;s address&gt;
+adb install emberpick.apk</code></pre></div>
+        <h3>2. Switch on the Home button</h3><p>The first command replaces any other accessibility service you have switched on. The service only learns which app came to the front: it cannot read the screen or key presses.</p>
+        <div class="cmd"><button type="button" class="copy" data-copy>Copy</button><pre><code>adb shell settings put secure enabled_accessibility_services app.emberpick.launcher/app.emberpick.launcher.HomeRedirectService
+adb shell settings put secure accessibility_enabled 1
+adb shell pm grant app.emberpick.launcher android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant app.emberpick.launcher android.permission.READ_LOGS</code></pre></div>
+        <h3>Only on Fire OS 6</h3><p>Fire OS 6 refuses the accessibility service, so also run:</p>
+        <div class="cmd"><button type="button" class="copy" data-copy>Copy</button><pre><code>adb shell appops set app.emberpick.launcher SYSTEM_ALERT_WINDOW allow</code></pre></div>
+        <h3>No computer?</h3><p>You can also do the setup from the TV itself, without a computer; the steps are in the <a href="https://github.com/pwdbymoral/emberpick#setup">README</a>.</p>
+        <h3>Remove it</h3><p>Open Debloat and select <strong>Undo everything this app switched off</strong> before uninstalling, otherwise packages it turned off stay off. The <a href="https://github.com/pwdbymoral/emberpick#removing-emberpick">README</a> lists every step.</p>
+      </div>
+    </section>
     <section id="faq" class="content rule">
       <div class="wrap faq"><h2>Frequently asked questions</h2><details><summary>Which devices does Emberpick support?</summary><p>Fire TV Sticks and Fire TV Edition TVs running Fire OS 5 or later (Android 5.1+). Some devices are tested, others are expected to work but are not verified. See the <a href="https://github.com/pwdbymoral/emberpick/blob/main/README.md#device-testing">device test list</a>.</p></details><details><summary>Does it require root?</summary><p>No. Setup uses ADB, from the TV itself or a computer. The Home button needs this setup; without it, Emberpick can still be opened like an app.</p></details><details><summary>Do my ratings leave the TV?</summary><p>Ratings, lists and searches stay on the device. The app has no account or analytics. Catalogue, artwork and availability requests go to the external services listed in <a href="https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md">SECURITY.md</a>.</p></details><details><summary>Can I undo debloating?</summary><p>Yes. Packages are disabled, not uninstalled, and can be re-enabled in Emberpick. Re-enable anything it disabled before uninstalling the app.</p></details><details><summary>How do I install or build it?</summary><p>Download the signed APK from the <a href="https://github.com/pwdbymoral/emberpick/releases/latest">latest release</a>. Source code and build steps are on <a href="https://github.com/pwdbymoral/emberpick">GitHub</a>.</p></details></div>
     </section>
@@ -184,5 +212,6 @@
       <div class="foot-links"><a href="https://github.com/pwdbymoral/emberpick/blob/main/LICENSE">License</a></div>
     </div>
   </footer>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(!b)return;var t=b.parentNode.querySelector('code').textContent,o=b.textContent;navigator.clipboard.writeText(t).then(function(){b.textContent=document.documentElement.lang==='pt-BR'?'Copiado':'Copied';setTimeout(function(){b.textContent=o},1500)})});</script>
 </body>
 </html>
