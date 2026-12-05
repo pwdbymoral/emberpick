@@ -21,6 +21,7 @@ Modifications (GPL-3.0 section 5a)
 2026-11-28  Compact design, "For You" ranking with a replay test, title page.
 2026-12-04  Renamed to Emberpick (0.1.0): new package id (app.emberpick.launcher), new release
             signing key, new update source, documentation rewritten.
+2026-12-04  0.1.1: tile size follows the column setting (it could stay at the old size).
 
 Third-party services
 --------------------
