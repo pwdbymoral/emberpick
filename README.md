@@ -105,12 +105,15 @@ takes over if you give it a key. TMDB is optional: save a free key in
 
 ## Device testing
 
-Emberpick 0.1.0 was built and signed, and its recommendation ranking has a replay test
-(`tools/TestForYou.java`). **It has not yet been run end to end on a Fire TV.** The launcher,
-Home-button, Debloat and setup code come from the project Emberpick is derived from (see
-[Origin and credits](#origin-and-credits)), and the table below is the testing reported there,
-on real hardware, before it was renamed. Treat it as the best evidence available, not as a
-test of this release.
+The features here, including Discover, recommendations, profiles and the launcher itself, were
+used daily by the maintainer on their own Fire TV before the project was renamed, from setup
+to everyday use. Emberpick 0.1.0 is that same code under a new name, package id (`app.emberpick.launcher`)
+and signing key; that renamed build has been compiled, signed and checked, but not yet reinstalled
+and re-run on a TV. The recommendation ranking also has a replay test (`tools/TestForYou.java`).
+
+The launcher, Home-button, Debloat and setup code come from the project Emberpick is derived
+from (see [Origin and credits](#origin-and-credits)). The table below is the testing reported
+there, on real hardware.
 
 | Device | Model | Fire OS | Reported there |
 |---|---|---|---|

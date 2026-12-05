@@ -81,11 +81,15 @@ Home, o debloat, a remoção e a compilação estão detalhados, em inglês, no
 
 ## Testes em aparelhos
 
-A versão 0.1.0 foi compilada e assinada, e o ranking tem um teste de repetição
-(`tools/TestForYou.java`). **Ela ainda não foi testada de ponta a ponta numa Fire TV.** O código
-do launcher, do botão Home, do Debloat e da configuração vem do projeto de que o Emberpick
-deriva; a tabela de aparelhos, em [Device testing](README.md#device-testing), é o que foi
-relatado lá, antes da troca de nome. É a melhor evidência disponível, não um teste desta versão.
+Os recursos daqui (Descobrir, recomendações, perfis e o próprio launcher) foram usados todo dia
+pelo mantenedor na própria Fire TV, da configuração ao uso diário, antes da troca de nome. A
+0.1.0 é esse mesmo código com novo nome, pacote (`app.emberpick.launcher`) e chave de assinatura;
+essa versão renomeada foi compilada, assinada e conferida, mas ainda não foi reinstalada e
+rodada numa TV. O ranking também tem um teste de repetição (`tools/TestForYou.java`).
+
+O código do launcher, do botão Home, do Debloat e da configuração vem do projeto de que o
+Emberpick deriva; a tabela de aparelhos, em [Device testing](README.md#device-testing), é o que
+foi relatado lá, em aparelhos reais.
 
 ## Licença, dados e créditos
 
