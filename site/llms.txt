@@ -1,0 +1,15 @@
+# Emberpick
+
+> Free, open-source replacement home screen for Amazon Fire TV and Fire TV Stick (Fire OS 5+, Android 5.1+). No ads, no account, no analytics; ratings, lists and searches stay on the device. GPL-3.0-or-later. Independent project, not affiliated with Amazon.
+
+## Pages
+- [English](https://emberpick.forjacorp.com/): overview, features, data handling and FAQ
+- [Português (Brasil)](https://emberpick.forjacorp.com/pt-br/): mesma página em português
+
+## Project
+- [Source code](https://github.com/pwdbymoral/emberpick): GitHub repository
+- [Latest release (APK)](https://github.com/pwdbymoral/emberpick/releases/latest)
+- [Security and data handling](https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md): which external services the app contacts
+
+## Author
+- [Vinícius Varjão](https://vinimvarjao.forjacorp.com/en): website, bio and contact

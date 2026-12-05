@@ -1,35 +1,30 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#101816">
-  <title>Emberpick — tela inicial open source para Fire TV</title>
-  <meta name="description" content="Uma tela inicial open source para Amazon Fire TV: sem anúncios, com recomendações locais, busca de onde assistir e ferramentas reversíveis. GPL-3.0-or-later.">
+  <title>Emberpick — open-source home screen for Fire TV</title>
+  <meta name="description" content="A quieter, open-source home screen for Amazon Fire TV: no ads, recommendations stored on the TV, where-to-watch lookup and reversible debloating. GPL-3.0-or-later.">
+  <meta name="author" content="Vinícius Varjão">
   <link rel="canonical" href="https://emberpick.forjacorp.com/">
+  <link rel="alternate" hreflang="en" href="https://emberpick.forjacorp.com/">
+  <link rel="alternate" hreflang="pt-BR" href="https://emberpick.forjacorp.com/pt-br/">
   <link rel="alternate" hreflang="x-default" href="https://emberpick.forjacorp.com/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Emberpick">
   <meta property="og:url" content="https://emberpick.forjacorp.com/">
   <meta property="og:title" content="Emberpick — open-source home screen for Fire TV">
-  <meta property="og:description" content="A quieter, open-source home screen for Fire TV. No ads. Recommendations stay on your TV.">
+  <meta property="og:description" content="A quieter, open-source home screen for Amazon Fire TV: no ads, recommendations stored on the TV, where-to-watch lookup and reversible debloating. GPL-3.0-or-later.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:image" content="https://emberpick.forjacorp.com/screenshots/home.jpg">
+  <meta property="og:image:alt" content="Emberpick home screen on Fire TV: apps, recommendations, Watch later and Rewatch lists, without ads.">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Emberpick",
-    "applicationCategory": "EntertainmentApplication",
-    "operatingSystem": "Fire OS 5 and later (Android 5.1+)",
-    "description": "A free, open-source replacement home screen for Amazon Fire TV and Fire TV Stick, with recommendations, where-to-watch lookup, debloating tools and TV health checks.",
-    "url": "https://emberpick.forjacorp.com/",
-    "downloadUrl": "https://github.com/pwdbymoral/emberpick/releases/latest",
-    "license": "https://github.com/pwdbymoral/emberpick/blob/main/LICENSE",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
-  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Emberpick", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Fire OS 5 and later (Android 5.1+)", "description": "A quieter, open-source home screen for Amazon Fire TV: no ads, recommendations stored on the TV, where-to-watch lookup and reversible debloating. GPL-3.0-or-later.", "url": "https://emberpick.forjacorp.com/", "inLanguage": "en", "downloadUrl": "https://github.com/pwdbymoral/emberpick/releases/latest", "codeRepository": "https://github.com/pwdbymoral/emberpick", "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "image": "https://emberpick.forjacorp.com/screenshots/home.jpg", "author": {"@type": "Person", "name": "Vinícius Varjão", "url": "https://vinimvarjao.forjacorp.com/", "sameAs": ["https://github.com/pwdbymoral", "https://www.linkedin.com/in/vinimvarjao/"]}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Which devices does Emberpick support?", "acceptedAnswer": {"@type": "Answer", "text": "Fire TV Sticks and Fire TV Edition TVs running Fire OS 5 or later (Android 5.1+). Some devices are tested, others are expected to work but are not verified. See the device test list."}}, {"@type": "Question", "name": "Does it require root?", "acceptedAnswer": {"@type": "Answer", "text": "No. Setup uses ADB, from the TV itself or a computer. The Home button needs this setup; without it, Emberpick can still be opened like an app."}}, {"@type": "Question", "name": "Do my ratings leave the TV?", "acceptedAnswer": {"@type": "Answer", "text": "Ratings, lists and searches stay on the device. The app has no account or analytics. Catalogue, artwork and availability requests go to the external services listed in SECURITY.md."}}, {"@type": "Question", "name": "Can I undo debloating?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Packages are disabled, not uninstalled, and can be re-enabled in Emberpick. Re-enable anything it disabled before uninstalling the app."}}, {"@type": "Question", "name": "How do I install or build it?", "acceptedAnswer": {"@type": "Answer", "text": "Download the signed APK from the latest release. Source code and build steps are on GitHub."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Emberpick", "item": "https://emberpick.forjacorp.com/"}]}</script>
   <style>
     :root {
       color-scheme: dark;
@@ -130,118 +125,63 @@
       .hero-actions { align-items: flex-start; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  
+    .lang { border:1px solid var(--line); border-radius:999px; padding:4px 12px; text-decoration:none; }
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Pular para o conteúdo / Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap nav">
-      <a class="wordmark" href="#top" aria-label="Emberpick, início / Emberpick, home">ember<span>pick</span></a>
-      <nav aria-label="Navegação principal / Main navigation">
-        <a href="#recursos">Recursos / Features</a>
-        <a href="#dados">Dados / Data</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/pwdbymoral/emberpick">Código / Source</a>
-      </nav>
+      <a class="wordmark" href="#top" aria-label="Emberpick, home">ember<span>pick</span></a>
+      <nav aria-label="Main navigation"><a href="#features">Features</a><a href="#data">Data</a><a href="#faq">FAQ</a><a href="https://github.com/pwdbymoral/emberpick">Source</a><a class="lang" href="https://emberpick.forjacorp.com/pt-br/" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
     </div>
   </header>
   <main id="main">
     <div id="top" class="wrap hero">
       <div class="hero-grid">
         <div>
-          <h1>Uma TV.<br>Menos <span class="fire">ruído.</span></h1>
-          <p class="lead">Uma tela inicial open source para Fire TV. Seus apps e entradas, sem anúncios nem trailers que começam sozinhos. Recomendações e listas ficam na TV.</p>
-          <p class="lead" lang="en">An open-source home screen for Fire TV. Your apps and inputs, without ads or autoplay trailers. Recommendations and lists stay on your TV.</p>
+          <h1>One TV.<br>Less <span class="fire">noise.</span></h1>
+          <p class="lead">An open-source home screen for Fire TV. Your apps and inputs, without ads or autoplay trailers. Recommendations and lists stay on your TV.</p>
           <div class="hero-actions">
-            <a class="button" href="https://github.com/pwdbymoral/emberpick/releases/latest">Baixar APK / Get the APK</a>
-            <a class="quiet-link" href="https://github.com/pwdbymoral/emberpick">Explorar o código / Browse source</a>
+            <a class="button" href="https://github.com/pwdbymoral/emberpick/releases/latest">Get the APK</a>
+            <a class="quiet-link" href="https://github.com/pwdbymoral/emberpick">Browse the source</a>
           </div>
-          <p class="facts"><strong>GPL-3.0-or-later</strong> · grátis / free · sem root / no root · Fire OS 5+</p>
+          <p class="facts"><strong>GPL-3.0-or-later</strong> · free · no root · Fire OS 5+</p>
         </div>
         <figure>
-          <img src="/screenshots/home.jpg" width="800" height="450" alt="Tela inicial Emberpick na Fire TV: apps, recomendações, lista Para ver depois e Para rever, sem anúncios. / Emberpick home screen on Fire TV: apps, recommendations, Watch later and Rewatch lists, without ads." fetchpriority="high">
-          <figcaption>A tela inicial do Emberpick / The Emberpick home screen</figcaption>
+          <img src="/screenshots/home.jpg" width="800" height="450" alt="Emberpick home screen on Fire TV: apps, recommendations, Watch later and Rewatch lists, without ads." fetchpriority="high">
+          <figcaption>The Emberpick home screen</figcaption>
         </figure>
       </div>
     </div>
-    <section id="recursos" class="content rule">
+    <section id="features" class="content rule">
       <div class="wrap">
-        <div class="section-head">
-          <h2>Mais que um launcher.</h2>
-          <p>Sem conta e sem root. O Emberpick combina uma tela inicial substituta com descoberta de títulos e ferramentas de manutenção da Fire TV. / No account or root required. Emberpick combines a replacement home screen with title discovery and Fire TV maintenance tools.</p>
-        </div>
-        <div class="features">
-          <article class="feature">
-            <h3>Uma tela inicial sua / A home screen of your own</h3>
-            <p>Abra seus apps, HDMI e Composite. O botão Home pode abrir o Emberpick; a configuração exige ADB. / Open your apps, HDMI and Composite inputs. Home can open Emberpick; setup requires ADB.</p>
-          </article>
-          <article class="feature">
-            <h3>Escolha o que assistir / Find something to watch</h3>
-            <p>Avalie títulos para receber sugestões com contexto, pesquise onde estão disponíveis e organize listas. / Rate titles for recommendations with a reason, look up where they stream and keep watch lists.</p>
-          </article>
-          <article class="feature">
-            <h3>Ferramentas reversíveis / Reversible tools</h3>
-            <p>Desative pacotes Amazon selecionados sem desinstalá-los e consulte a saúde da TV. O que o Emberpick desativa pode ser reativado. / Disable selected Amazon packages without uninstalling them and inspect TV health. Anything Emberpick disables can be re-enabled.</p>
-          </article>
-        </div>
+        <div class="section-head"><h2>More than a launcher.</h2><p>No account or root required. Emberpick combines a replacement home screen with title discovery and Fire TV maintenance tools.</p></div>
+        <div class="features"><article class="feature"><h3>A home screen of your own</h3><p>Open your apps, HDMI and Composite inputs. Home can open Emberpick; setup requires ADB.</p></article><article class="feature"><h3>Find something to watch</h3><p>Rate titles for recommendations with a reason, look up where they stream and keep watch lists.</p></article><article class="feature"><h3>Reversible tools</h3><p>Disable selected Amazon packages without uninstalling them and inspect TV health. Anything Emberpick disables can be re-enabled.</p></article></div>
       </div>
     </section>
-    <section id="dados" class="content privacy rule">
+    <section id="data" class="content privacy rule">
       <div class="wrap privacy-grid">
-        <h2>O que fica na TV, fica na TV.</h2>
-        <div class="privacy-copy">
-          <p>Avaliações, listas e buscas são armazenadas no aparelho. Não é preciso criar uma conta e o app não inclui analytics. Para catálogo, imagens e disponibilidade, o Emberpick consulta serviços externos: Cinemeta, Metahub e a API não oficial do JustWatch. Uma chave TMDB é opcional.</p>
-          <p lang="en">Ratings, lists and searches are stored on the device. There is no account and the app includes no analytics. The app contacts external services for catalogue, artwork and availability: Cinemeta, Metahub and JustWatch’s unofficial API. A TMDB key is optional.</p>
-          <p><a href="https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md">Leia o que cada serviço recebe / See what each service can access</a></p>
-        </div>
+        <h2>What stays on the TV, stays on the TV.</h2>
+        <div class="privacy-copy"><p>Ratings, lists and searches are stored on the device. There is no account and the app includes no analytics. The app contacts external services for catalogue, artwork and availability: Cinemeta, Metahub and JustWatch’s unofficial API. A TMDB key is optional.</p><p><a href="https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md">See what each service can access</a></p></div>
       </div>
     </section>
     <section id="faq" class="content rule">
-      <div class="wrap faq">
-        <h2>Perguntas frequentes / FAQ</h2>
-        <details>
-          <summary>Em quais aparelhos funciona? / Which devices does it support?</summary>
-          <p>Fire TV Sticks e TVs Fire TV Edition com Android 5.1 / Fire OS 5 ou posterior. Alguns aparelhos foram testados; outros são esperados, mas não verificados. Consulte a <a href="https://github.com/pwdbymoral/emberpick/blob/main/README.md#device-testing">lista de testes / device test list</a>.</p>
-        </details>
-        <details>
-          <summary>Precisa de root? / Does it require root?</summary>
-          <p>Não. A configuração usa ADB, pela própria TV ou por um computador. O botão Home precisa dessa configuração; sem ela, o Emberpick ainda pode ser aberto como um app. / No. Setup uses ADB, from the TV itself or a computer. The Home button needs this setup; without it, Emberpick can still be opened like an app.</p>
-        </details>
-        <details>
-          <summary>Minhas avaliações saem da TV? / Do my ratings leave the TV?</summary>
-          <p>As avaliações, listas e buscas ficam no aparelho. O app não tem conta nem analytics. Consultas de catálogo, imagens e disponibilidade vão aos serviços externos descritos em <a href="https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md">SECURITY.md</a>. / Ratings, lists and searches stay on device. The app has no account or analytics. Catalogue, artwork and availability requests go to the external services listed in SECURITY.md.</p>
-        </details>
-        <details>
-          <summary>É possível desfazer o debloat? / Can I undo debloating?</summary>
-          <p>Sim. Os pacotes são desativados, não desinstalados, e podem ser reativados no Emberpick. Antes de remover o app, reative o que ele desativou. / Yes. Packages are disabled, not uninstalled, and can be re-enabled in Emberpick. Re-enable anything it disabled before uninstalling the app.</p>
-        </details>
-        <details>
-          <summary>Como instalo ou compilo? / How do I install or build it?</summary>
-          <p>Baixe o APK assinado na <a href="https://github.com/pwdbymoral/emberpick/releases/latest">última versão / latest release</a>. O código-fonte e os passos para compilar estão no <a href="https://github.com/pwdbymoral/emberpick">GitHub</a>. / Download the signed APK from the latest release. Source code and build steps are on GitHub.</p>
-        </details>
-      </div>
+      <div class="wrap faq"><h2>Frequently asked questions</h2><details><summary>Which devices does Emberpick support?</summary><p>Fire TV Sticks and Fire TV Edition TVs running Fire OS 5 or later (Android 5.1+). Some devices are tested, others are expected to work but are not verified. See the <a href="https://github.com/pwdbymoral/emberpick/blob/main/README.md#device-testing">device test list</a>.</p></details><details><summary>Does it require root?</summary><p>No. Setup uses ADB, from the TV itself or a computer. The Home button needs this setup; without it, Emberpick can still be opened like an app.</p></details><details><summary>Do my ratings leave the TV?</summary><p>Ratings, lists and searches stay on the device. The app has no account or analytics. Catalogue, artwork and availability requests go to the external services listed in <a href="https://github.com/pwdbymoral/emberpick/blob/main/SECURITY.md">SECURITY.md</a>.</p></details><details><summary>Can I undo debloating?</summary><p>Yes. Packages are disabled, not uninstalled, and can be re-enabled in Emberpick. Re-enable anything it disabled before uninstalling the app.</p></details><details><summary>How do I install or build it?</summary><p>Download the signed APK from the <a href="https://github.com/pwdbymoral/emberpick/releases/latest">latest release</a>. Source code and build steps are on <a href="https://github.com/pwdbymoral/emberpick">GitHub</a>.</p></details></div>
     </section>
     <section class="content rule">
       <div class="wrap closing">
-        <div>
-          <h2>Leia, teste, contribua. / Read it. Try it. Contribute.</h2>
-          <p>Emberpick é software livre sob GPL-3.0-or-later, independente e sem vínculo com a Amazon. / Emberpick is free software under GPL-3.0-or-later, independent and unaffiliated with Amazon.</p>
-        </div>
-        <div class="hero-actions">
-          <a class="button" href="https://github.com/pwdbymoral/emberpick/releases/latest">Última versão / Latest release</a>
-          <a class="quiet-link" href="https://forjacorp.com/bio">Forja Corp. / About</a>
-        </div>
+        <div><h2>Read it. Try it. Contribute.</h2><p>Emberpick is free software under GPL-3.0-or-later, independent and unaffiliated with Amazon.</p></div>
+        <div class="hero-actions"><a class="button" href="https://github.com/pwdbymoral/emberpick/releases/latest">Latest release</a><a class="quiet-link" href="https://github.com/pwdbymoral/emberpick">GitHub</a></div>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap foot">
-      <p>Emberpick · GPL-3.0-or-later · Projeto independente / Independent project</p>
-      <div class="foot-links">
-        <a href="https://github.com/pwdbymoral/emberpick">GitHub</a>
-        <a href="https://github.com/pwdbymoral/emberpick/blob/main/LICENSE">Licença / License</a>
-        <a href="https://forjacorp.com/bio">Forja Corp.</a>
-      </div>
+      <p>Emberpick · GPL-3.0-or-later · Independent project</p>
+      <p>Made by Vinícius Varjão: <a href="https://vinimvarjao.forjacorp.com/en">Website</a> · <a href="https://vinimvarjao.forjacorp.com/en/bio">Bio and contact</a> · <a href="https://github.com/pwdbymoral">GitHub</a></p>
+      <div class="foot-links"><a href="https://github.com/pwdbymoral/emberpick/blob/main/LICENSE">License</a></div>
     </div>
   </footer>
 </body>
