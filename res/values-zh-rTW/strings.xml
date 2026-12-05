@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Homestead</string>
-  <string name="service_desc">將首頁按鈕重新導向至 Homestead，而非 Amazon 啟動器。</string>
+  <string name="app_name">Emberpick</string>
+  <string name="service_desc">將首頁按鈕重新導向至 Emberpick，而非 Amazon 啟動器。</string>
   <!-- Home screen. Translations live in values-<lang>; Android picks the TV's language. -->
   <string name="home_livetv">實況電視</string>
   <string name="home_livetv_hint">按 OK 觀看</string>
@@ -78,7 +78,7 @@
   <string name="set_bg">背景</string>
   <string name="set_bg_help">首頁螢幕背後的顏色或相片。</string>
   <string name="set_lang">語言</string>
-  <string name="set_lang_help">Homestead 介面的顯示語言。「電視語言」將依循電視的系統設定。</string>
+  <string name="set_lang_help">Emberpick 介面的顯示語言。「電視語言」將依循電視的系統設定。</string>
   <string name="set_simple">簡易模式</string>
   <string name="set_simple_note">適合為他人設定的電視：「設定」與「電視狀態」圖塊將會隱藏（在首頁螢幕連按五次 MENU 鍵可開啟設定），MENU 鍵與長按不再隱藏圖塊，且不顯示更新彈出視窗；可在下方手動檢查更新。此模式不會變更精簡系統的設定。</string>
   <string name="set_system">系統</string>
@@ -136,7 +136,7 @@
   <string name="setup_sub">此啟動器所需的需求，以及啟用方式</string>
   <string name="setup_status">狀態</string>
   <string name="setup_svc">首頁按鈕重新導向</string>
-  <string name="setup_svc_help">Fire OS 未在「設定」>「無障礙功能」中列出 Homestead，因此必須透過電視的偵錯連線來開啟重新導向：您可以在此電視上執行下方的「自動完成設定」，或在電腦上使用「電腦專用指令」。\n\n即使沒有此功能，Homestead 仍可作為普通應用程式手動開啟；只有首頁按鈕需要此設定。\n\n若首頁按鈕日後恢復為 Amazon 首頁（例如系統更新後），請再次執行「自動完成設定」。</string>
+  <string name="setup_svc_help">Fire OS 未在「設定」>「無障礙功能」中列出 Emberpick，因此必須透過電視的偵錯連線來開啟重新導向：您可以在此電視上執行下方的「自動完成設定」，或在電腦上使用「電腦專用指令」。\n\n即使沒有此功能，Emberpick 仍可作為普通應用程式手動開啟；只有首頁按鈕需要此設定。\n\n若首頁按鈕日後恢復為 Amazon 首頁（例如系統更新後），請再次執行「自動完成設定」。</string>
   <string name="setup_ovl">即時首頁螢幕</string>
   <string name="setup_use">應用程式排序</string>
   <string name="setup_adb">設定此電視</string>
@@ -170,7 +170,7 @@
   <string name="setup_needs_computer">需要電腦</string>
   <string name="setup_press_again">再按一次以關閉</string>
   <string name="setup_could_not">失敗，請重試</string>
-  <string name="setup_svc_help_fo6">Fire OS 6 不允許 Homestead 重新導向 Home 按鈕，因此 Homestead 改為監控按下 Home 鍵的動作並自行開啟。Fire OS 在按下 Home 後會暫緩啟動其他應用程式數秒。在擁有浮層權限的情況下，Homestead 會立即顯示網格以覆蓋這段等待時間；若無此權限，則會先短暫看到 Amazon 首頁。\n\n此功能需要 READ_LOGS 權限，浮層則需要 SYSTEM_ALERT_WINDOW 權限，兩者均可透過「電腦指令」從電腦授予。若您曾關閉 Home 按鈕，選取此列即可重新開啟；無需使用電腦。</string>
+  <string name="setup_svc_help_fo6">Fire OS 6 不允許 Emberpick 重新導向 Home 按鈕，因此 Emberpick 改為監控按下 Home 鍵的動作並自行開啟。Fire OS 在按下 Home 後會暫緩啟動其他應用程式數秒。在擁有浮層權限的情況下，Emberpick 會立即顯示網格以覆蓋這段等待時間；若無此權限，則會先短暫看到 Amazon 首頁。\n\n此功能需要 READ_LOGS 權限，浮層則需要 SYSTEM_ALERT_WINDOW 權限，兩者均可透過「電腦指令」從電腦授予。若您曾關閉 Home 按鈕，選取此列即可重新開啟；無需使用電腦。</string>
   <string name="setup_turn_off_help_fo6">關閉後，按首頁鍵會立即回到 Amazon 首頁。若要重新開啟，請選取設定導引頂部的「首頁按鈕重新導向」，無需電腦。連按兩次以確認。</string>
   <string name="setup_on_fo6">開啟 (Fire OS 6)</string>
   <string name="setup_off_select">關閉 - 選取以開啟</string>
@@ -220,17 +220,17 @@
   <string name="onb_pill_linked">已連線</string>
   <string name="onb_continue">繼續</string>
   <string name="onb_dbg_title">開啟 ADB 偵錯</string>
-  <string name="onb_dbg_body">Homestead 透過電視本身的偵錯服務進行自我設定，因此無需電腦。該服務是一項 Fire OS 系統設定，必須先將其開啟。</string>
+  <string name="onb_dbg_body">Emberpick 透過電視本身的偵錯服務進行自我設定，因此無需電腦。該服務是一項 Fire OS 系統設定，必須先將其開啟。</string>
   <string name="onb_dbg_step1">按「開啟我的 Fire TV」，然後選擇「開發人員選項」</string>
   <string name="onb_dbg_step2">將「ADB 偵錯」切換為開啟，然後按返回鍵回到此處</string>
   <string name="onb_dbg_note">找不到開發人員選項？在「我的 Fire TV」中開啟「關於」，對著電視名稱連按七次選取鍵。</string>
   <string name="onb_dbg_on">ADB 偵錯已開啟</string>
   <string name="onb_dbg_off">ADB 偵錯已關閉</string>
   <string name="onb_home_title">啟用首頁螢幕</string>
-  <string name="onb_home_body">Fire OS 未在其無障礙功能選單中列出 Homestead，因此應用程式會透過電視自身的偵錯服務自行開啟。無需電腦。</string>
+  <string name="onb_home_body">Fire OS 未在其無障礙功能選單中列出 Emberpick，因此應用程式會透過電視自身的偵錯服務自行開啟。無需電腦。</string>
   <string name="onb_home_step1">按「進行設定」。隨後會出現兩道提示；在每個提示中按向下鍵選取「確定」</string>
   <string name="onb_home_step2">同意 VPN 提示，隨後在電視金鑰提示中勾選「永遠允許」並確認</string>
-  <string name="onb_home_note">Android 的 VPN 提示會說明應用程式可能監控網路流量。Homestead 的連線僅傳輸電視本身的偵錯服務，資料絕不離開電視。若想稍後再設定，請按「繼續」；Homestead 仍可從 Amazon 應用程式列中開啟。</string>
+  <string name="onb_home_note">Android 的 VPN 提示會說明應用程式可能監控網路流量。Emberpick 的連線僅傳輸電視本身的偵錯服務，資料絕不離開電視。若想稍後再設定，請按「繼續」；Emberpick 仍可從 Amazon 應用程式列中開啟。</string>
   <string name="onb_open_mft">開啟「我的 Fire TV」</string>
   <string name="onb_set_up">進行設定</string>
   <string name="onb_adb_title">讓應用程式清理您的電視</string>
@@ -238,7 +238,7 @@
   <string name="onb_adb_step">按「進行設定」並同意兩道提示。在第二道提示中勾選「永遠允許」</string>
   <string name="onb_adb_step2">隨後若有需要，可關閉精簡系統的安全清單。絕不解除安裝任何項目</string>
   <string name="onb_clean_now">關閉安全清單中的項目</string>
-  <string name="onb_adb_note">Android 的 VPN 提示會顯示該應用程式可能會監控網路流量；Homestead 僅傳輸電視本身的偵錯連線。它僅在清理電視時運作，隨後便會自動關閉。</string>
+  <string name="onb_adb_note">Android 的 VPN 提示會顯示該應用程式可能會監控網路流量；Emberpick 僅傳輸電視本身的偵錯連線。它僅在清理電視時運作，隨後便會自動關閉。</string>
   <string name="onb_simple_1">「設定」與「電視狀態」已被隱藏。連按五次 Menu 鍵可開啟設定。</string>
   <string name="onb_simple_2">按 Menu 鍵與按住「選取」鍵不再隱藏圖塊。</string>
   <string name="onb_simple_3">不顯示更新彈窗。請改由「設定」手動檢查更新。</string>
@@ -370,7 +370,7 @@
   <string name="db_alexa_why">關閉這些項目會移除 Alexa：將失去語音搜尋、語音計時器功能，遙控器上的麥克風按鈕也將失效。其餘功能均保持正常運作。</string>
   <string name="db_caution_why">標記為注意：關閉將會改變電視的運作行為。</string>
   <string name="db_risky">風險</string>
-  <string name="db_risky_why">標記為風險：一鍵按鈕與簡易模式絕不會關閉此項目，且僅在按首頁鍵能直接進入 Homestead 的電視上提供（不包含由 Amazon Home Starter 接管首頁鍵的 Fire OS 7）。需要連按兩次才能關閉。若要重新開啟，請使用此列、「還原此應用程式關閉的所有項目」，或在電腦上執行：adb shell pm enable --user 0 %1$s\n\n解除安裝 Homestead 前請務必重新開啟此項目，否則電視將失去首頁螢幕，直到透過電腦重新啟用為止。</string>
+  <string name="db_risky_why">標記為風險：一鍵按鈕與簡易模式絕不會關閉此項目，且僅在按首頁鍵能直接進入 Emberpick 的電視上提供（不包含由 Amazon Home Starter 接管首頁鍵的 Fire OS 7）。需要連按兩次才能關閉。若要重新開啟，請使用此列、「還原此應用程式關閉的所有項目」，或在電腦上執行：adb shell pm enable --user 0 %1$s\n\n解除安裝 Emberpick 前請務必重新開啟此項目，否則電視將失去首頁螢幕，直到透過電腦重新啟用為止。</string>
   <string name="db_press_again">再按一次以關閉</string>
   <string name="db_could_not_connect">無法連線 - 請重試</string>
   <string name="db_protects">Fire OS 保護了 %1$s</string>
@@ -401,7 +401,7 @@
   <string name="db_r_home_other">已安裝其他首頁應用程式</string>
   <string name="db_r_home_shared">與 %1$s 共享首頁鍵</string>
   <string name="db_launcher_t">Amazon 啟動器</string>
-  <string name="db_launcher_n">按首頁鍵可直接開啟 Homestead，無覆蓋層且不會閃現 Amazon 首頁畫面。任何僅存在於 Amazon 首頁上的功能（例如其輸入訊號源畫面）將停止運作，直到您重新開啟此項。韌體更新可能會自動重新啟用此項。</string>
+  <string name="db_launcher_n">按首頁鍵可直接開啟 Emberpick，無覆蓋層且不會閃現 Amazon 首頁畫面。任何僅存在於 Amazon 首頁上的功能（例如其輸入訊號源畫面）將停止運作，直到您重新開啟此項。韌體更新可能會自動重新啟用此項。</string>
 
   <!-- Commands for a computer -->
   <string name="cmd_sub">僅包含此電視不允許應用程式自行執行的步驟</string>
@@ -416,9 +416,9 @@
   <string name="cmd_wss">系統層級進階調整</string>
   <string name="cmd_wss_note">一條指令即可讓「電視狀態」頁面中的所有項目永久可直接由遙控器修改：</string>
   <string name="cmd_logs">提早捕捉首頁按鍵操作</string>
-  <string name="cmd_logs_note">若未執行此項，每次按首頁鍵時 Amazon 首頁會短暫閃現，且當 Amazon 首頁顯示時按首頁鍵將無任何反應。Homestead 僅使用此權限在系統記錄中偵測首頁按鍵：</string>
-  <string name="cmd_overlay">立即顯示 Homestead (Fire OS 6)</string>
-  <string name="cmd_overlay_note">Fire OS 在按下 Home 鍵後會暫緩啟動其他應用程式約 5 秒，若無此權限會先短暫顯示 Amazon 首頁。擁有此權限後，Homestead 能立即在 Amazon 首頁之上繪製網格，並在暫緩結束時切換至應用程式本體：</string>
+  <string name="cmd_logs_note">若未執行此項，每次按首頁鍵時 Amazon 首頁會短暫閃現，且當 Amazon 首頁顯示時按首頁鍵將無任何反應。Emberpick 僅使用此權限在系統記錄中偵測首頁按鍵：</string>
+  <string name="cmd_overlay">立即顯示 Emberpick (Fire OS 6)</string>
+  <string name="cmd_overlay_note">Fire OS 在按下 Home 鍵後會暫緩啟動其他應用程式約 5 秒，若無此權限會先短暫顯示 Amazon 首頁。擁有此權限後，Emberpick 能立即在 Amazon 首頁之上繪製網格，並在暫緩結束時切換至應用程式本體：</string>
   <string name="cmd_ads">廣告與遙測</string>
   <string name="cmd_running">仍在執行中</string>
   <string name="cmd_none">無</string>
@@ -439,11 +439,11 @@
   <string name="upd_downloading_pct">正在下載 %1$d%%</string>
   <string name="upd_in_installer">安裝程式進行中</string>
   <string name="upd_needs_permission">需要權限</string>
-  <string name="upd_not_allowed">Fire OS 必須先允許 Homestead 安裝應用程式。請在電視內建的「設定」中開啟「裝置與軟體」（部分型號為「我的 Fire TV」），進入「開發者選項」>「安裝未知應用程式」，並開啟 Homestead 的權限。接著返回此處再次選取「立即安裝」。若已設定裝置端通道，則無需此權限即可直接安裝更新。</string>
+  <string name="upd_not_allowed">Fire OS 必須先允許 Emberpick 安裝應用程式。請在電視內建的「設定」中開啟「裝置與軟體」（部分型號為「我的 Fire TV」），進入「開發者選項」>「安裝未知應用程式」，並開啟 Emberpick 的權限。接著返回此處再次選取「立即安裝」。若已設定裝置端通道，則無需此權限即可直接安裝更新。</string>
   <string name="upd_failed_short">失敗</string>
   <string name="upd_later">稍後</string>
   <string name="upd_skip">略過此版本</string>
-  <string name="upd_help">設定裝置端通道後，更新將自動在背景靜默安裝。若未設定通道，則會開啟系統安裝程式以進行確認。Homestead 僅會安裝與目前版本使用相同簽章金鑰的更新。</string>
+  <string name="upd_help">設定裝置端通道後，更新將自動在背景靜默安裝。若未設定通道，則會開啟系統安裝程式以進行確認。Emberpick 僅會安裝與目前版本使用相同簽章金鑰的更新。</string>
   <string name="upd_whats_new">更新內容</string>
   <string name="upd_checking">正在檢查…</string>
   <string name="upd_available">有可用版本 v%1$s</string>
@@ -454,7 +454,7 @@
   <string name="upd_verifying">驗證中</string>
   <string name="upd_bad_signature">更新遭拒：其簽章與本應用程式不符。</string>
   <string name="upd_installing_tunnel">正在透過通道安裝</string>
-  <string name="upd_installed">已安裝。Homestead 即將在新版本上重新啟動。</string>
+  <string name="upd_installed">已安裝。Emberpick 即將在新版本上重新啟動。</string>
   <string name="upd_install_failed">安裝失敗：%1$s</string>
   <string name="upd_no_installer">無法開啟安裝程式。</string>
   <string name="upd_tunnel_hint">設定裝置端通道即可一鍵完成安裝。</string>
@@ -472,7 +472,7 @@
 
   <!-- Photo picker -->
   <string name="photo_sub">電視「Download」資料夾中的圖片</string>
-  <string name="photo_note">請先在電視上儲存圖片：Downloader 應用程式與 Silk 瀏覽器均會將檔案存放在「Download」目錄。Homestead 會透過其裝置端通道存取該目錄，因此無需儲存空間權限。</string>
+  <string name="photo_note">請先在電視上儲存圖片：Downloader 應用程式與 Silk 瀏覽器均會將檔案存放在「Download」目錄。Emberpick 會透過其裝置端通道存取該目錄，因此無需儲存空間權限。</string>
   <string name="photo_needs_tunnel">需要通道</string>
   <string name="photo_no_tunnel_note">此功能使用裝置端通道，但此電視尚未完成設定。請在「設定導引」中設定，或從電腦傳送相片（「設定」>「背景」中有相關指令）。</string>
   <string name="photo_looking">正在尋找…</string>
@@ -490,7 +490,7 @@
   <string name="photo_sending">正在傳送…</string>
   <string name="photo_set">設為背景</string>
   <string name="photo_in_use">使用中</string>
-  <string name="photo_bad">非 Homestead 可用的圖片</string>
+  <string name="photo_bad">非 Emberpick 可用的圖片</string>
   <string name="photo_not_used">未使用</string>
   <string name="photo_no_answer">無回應 - 請重試</string>
 
@@ -508,7 +508,7 @@
   <string name="bg_landscapes_help">將此風景設為背景。您傳送的相片仍會保留；選擇「相片」即可返回該相片。上方的變暗效果在此同樣適用。</string>
   <string name="bg_daily">每日線上桌布</string>
   <string name="bg_bing">Bing 每日一圖</string>
-  <string name="bg_bing_help">顯示 Bing 每日精選圖片。Homestead 在開啟時會透過 HTTPS 抓取新圖片，並保留最後一張以備電視離線時使用。您自己的相片不會受到影響。</string>
+  <string name="bg_bing_help">顯示 Bing 每日精選圖片。Emberpick 在開啟時會透過 HTTPS 抓取新圖片，並保留最後一張以備電視離線時使用。您自己的相片不會受到影響。</string>
   <string name="bg_bing_loading">正在下載…</string>
   <string name="bg_bing_failed">下載失敗</string>
   <string name="bg_bing_market">Bing 地區</string>
@@ -664,7 +664,7 @@
   <string name="db_channels_t">Fire TV 頻道</string>
   <string name="db_channels_n">免費附帶廣告的頻道列與即時輸入訊號源。</string>
   <string name="db_livetab_t">「即時」分頁與電視節目表</string>
-  <string name="db_livetab_n">「即時」分頁、頻道指南與即時電視播放器。關閉它將同時移除此三項功能，Homestead 的「實況電視」圖塊亦會隨之移除。在部分電視上，HDMI 輸入也需要它：關閉後會顯示黑畫面。</string>
+  <string name="db_livetab_n">「即時」分頁、頻道指南與即時電視播放器。關閉它將同時移除此三項功能，Emberpick 的「實況電視」圖塊亦會隨之移除。在部分電視上，HDMI 輸入也需要它：關閉後會顯示黑畫面。</string>
   <string name="db_matter_t">Matter 智慧家庭中心</string>
   <string name="db_matter_n">讓電視作為 Matter 智慧家庭控制器運作。</string>
   <string name="db_ffsprov_t">無障礙簡易設定配置佈署</string>
@@ -687,14 +687,14 @@
   <string name="ftv_choose_help">哪些畫面放入捷徑列中。</string>
   <string name="ftv_choose_header">捷徑列內容</string>
   <string name="ftv_choose_off">捷徑列已關閉。請在上個頁面透過「捷徑列」開啟。</string>
-  <string name="ftv_launcher_on_help">在「精簡系統」中將其關閉，即可讓 Home 鍵直接開啟 Homestead。</string>
+  <string name="ftv_launcher_on_help">在「精簡系統」中將其關閉，即可讓 Home 鍵直接開啟 Emberpick。</string>
   <string name="ftv_launcher_off_help">關閉後的變化，以及如何存取需要它的畫面。</string>
   <string name="ftv_watch">系統還原精簡時發出警示</string>
   <string name="ftv_watch_help">若系統更新重新開啟了精簡系統已關閉的項目，首頁螢幕將顯示提示 10 秒，按 OK 即可再次將其關閉。</string>
   <string name="ftv_rest_what">接下來會發生的情況</string>
   <string name="ftv_rest_1">1. 透過 ADB 連線重新開啟 Amazon 啟動器。</string>
   <string name="ftv_rest_2">2. 開啟 Amazon 設定選單。進行您所需的變更。</string>
-  <string name="ftv_rest_3">3. 完成後按下 Home 鍵。Homestead 會再次覆蓋 Amazon 首頁，並在頂部顯示圖塊提示啟動器已重新開啟。在圖塊上按 OK 即可再次關閉啟動器。</string>
+  <string name="ftv_rest_3">3. 完成後按下 Home 鍵。Emberpick 會再次覆蓋 Amazon 首頁，並在頂部顯示圖塊提示啟動器已重新開啟。在圖塊上按 OK 即可再次關閉啟動器。</string>
   <string name="ftv_rest_cost">保持開啟的影響</string>
   <string name="ftv_rest_cost_note">開啟 Amazon 啟動器後，按 Home 鍵會再次經過 Amazon 首頁：每次按下皆會閃現畫面與廣告。這也會同時開啟「系統還原精簡時發出警示」，即步驟 3 中顯示的圖塊。</string>
   <string name="ftv_rest_go">開啟並進入設定</string>

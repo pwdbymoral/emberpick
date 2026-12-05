@@ -1,5 +1,5 @@
 /*
- * Homestead - a replacement home screen for Fire TV.
+ * Emberpick - a replacement home screen for Fire TV.
  * Copyright (C) 2026 Homestead contributors
  *
  * This program is free software: you can redistribute it and/or modify it under the terms

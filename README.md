@@ -1,81 +1,98 @@
-# Homestead
+# Emberpick: an ad-free Fire TV launcher with recommendations
 
-A replacement home screen for Fire TV: no advertising rows, no auto-playing trailers, no
-sponsored placements. Your inputs and your apps, and nothing else.
+[![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/pwdbymoral/emberpick)](https://github.com/pwdbymoral/emberpick/releases/latest)
 
-It also replaces the Home **button**, which is the hard part — Fire OS pins Amazon's
-launcher as the system home activity and will not let anything else take it.
+**Emberpick is a free, open-source replacement home screen for Amazon Fire TV and Fire TV
+Stick. It has no advertising rows and no auto-playing trailers, and it takes over the Home
+button. It also helps you decide what to watch: it finds where a title streams on the apps you
+have, and suggests new ones from what you rated.** No root, nothing uninstalled, everything
+undoable. English · [Português (Brasil)](README.pt-BR.md)
 
-<img src="screenshots/before_after.png" alt="Before: Amazon's home screen with a sponsored banner, rows of promoted shows and the apps in one strip. After: Homestead with HDMI inputs up front, all apps in one grid, and an Amazon Home tile.">
+## At a glance
 
-Both pictures are from the same TV, a few minutes apart.
+| | |
+|---|---|
+| **What it is** | A launcher (home screen) app for Fire TV, plus a debloater and a TV health check |
+| **Cost / licence** | Free, [GPL-3.0-or-later](LICENSE), no account, no analytics |
+| **Works on** | Fire TV Sticks and Fire TV Edition TVs (Android 5.1 / Fire OS 5 and later; see [Device testing](#device-testing)) |
+| **Needs root?** | No. Setup uses ADB, from the TV itself or from a computer |
+| **Recommendations** | Rate titles, get picks with a reason ("Because you loved …"); a *Together* profile blends two people |
+| **Where to watch** | Shows which of **your installed apps** has a title, and what else carries it |
+| **Languages** | English, Português (Brasil), Français, Deutsch, Español, 繁體中文 |
+| **Install** | Sideload `emberpick.apk` from the [latest release](https://github.com/pwdbymoral/emberpick/releases/latest) |
 
-## Styles
+## What does Emberpick do?
 
-<img src="screenshots/styles.jpg" alt="Six pictures of Homestead on one Fire TV Stick. Top row, the Dock design over three built-in landscapes: Mountains at dusk, Mountain lake, and Mount Ida, Crete. Bottom row: Dock over the Midnight colour, then the Classic design over the Deep sea colour and over Alps near Scuol.">
+- **Replaces Amazon's home screen.** Your HDMI inputs, your apps and nothing else: no
+  sponsored banner, no promoted rows, no video that starts by itself.
+- **Takes over the Home button**, which Fire OS normally pins to Amazon's launcher. Pressing
+  Home opens Emberpick in about 170 ms.
+- **Recommends what to watch.** Rate a title *Loved it*, *Liked it* or *Not for me*;
+  Emberpick learns each profile's taste and suggests titles on the home screen, each with the
+  reason it was picked. *What to watch now?* picks one of them at random.
+- **Tells you where to watch.** Search a title and see which of your installed apps carries
+  it, and open it there. It also lists what else has it (subscription, free with ads, rent or
+  buy).
+- **Debloats safely.** Switches off dozens of vetted Amazon packages, each with a plain-English
+  description. Nothing is uninstalled and any package can be switched back on.
+- **Checks the TV's health:** animation speed, ad-tracking settings, the screensaver, which
+  Amazon telemetry packages are running, free memory and storage.
 
-All six are the same Fire TV Stick. The first four are the **Dock** design, the last two
-**Classic**.
+<img src="screenshots/styles.jpg" alt="Six pictures of Emberpick on one Fire TV Stick. Top row, the Dock design over three built-in landscapes. Bottom row: Dock over a plain colour, then the Classic design over a deep-sea colour and over a photo of the Alps.">
 
-- **Design.** Classic keeps your inputs and apps in rows under their headings. Dock puts
-  the first of your TV apps on a band at the bottom of the first screen, in four sizes,
-  with the rest one press down.
-- **Background.** Eight colours, from the blue gradient to plain black, and eight built-in
-  landscapes: four drawn, four photos. Or [your own photo](#your-own-background-photo), or
-  Bing's image of the day.
+## How do the recommendations work?
 
-The first-run setup lets you try both with your own home screen beside the choices. Later
-they are under Settings → Home screen → Design, and Settings → Background.
+Discover is built into the launcher; it needs no other app and no account.
 
-## What it does
+1. **Pick who is watching.** There are two fixed profiles and a third, *Together*, for
+   watching as a couple: it blends both tastes and avoids anything either person rated
+   *Not for me*. The profile names live in `res/values/strings.xml` (`dc_name_*`).
+2. **Rate titles.** *Loved it*, *Liked it*, *Not for me*, or *Watch later*. Ratings, lists and
+   searches stay on the TV.
+3. **Get picks.** The *For You* ranking weighs what a profile loved and liked, skips what it
+   already rated, adds a few titles *off your usual path*, and changes with the days. Each pick
+   says why it is there. *Not interested* removes one.
+4. **Explore.** Browse by kind (movies, series, animation, documentaries), genre and order
+   (trending or for you), as a list or as thumbnails.
+5. **Lists.** *To watch later* and *To rewatch* (what you rated Loved or Liked) sit on the
+   home screen next to the picks. A switch turns the home screen's own requests off.
 
-- **A home screen without the ads.** Your inputs, your TV apps and everything else, in
-  three sections. No sponsored rows, no auto-playing trailers, no promoted tiles. **Row
-  order** (Settings → Home screen) puts the rows in the order you want, TV apps first for
-  example.
-- **Two designs** (Settings → Home screen → Design). **Classic** is the look above and the
-  default. **Dock** puts the first of your TV apps on a band at the bottom of the first
-  screen, with a glow in the selected app's colour and everything else in one grid below;
-  the clock and Settings sit in a bar at the top. **Dock size** sets how big its tiles are.
-- **The Home button comes here.** Pressing Home opens Homestead in about 170 ms instead of
-  Amazon's home screen.
+Titles come from Cinemeta (the Stremio catalogue) and pictures from Metahub. *Where to watch*
+comes from JustWatch's **unofficial** API, so it can break without notice; when it does, TMDB
+takes over if you give it a key. TMDB is optional: save a free key in
+`/sdcard/Emberpick/tmdb-key.txt` to get Portuguese titles and synopses and a reserve for
+*where to watch*. [SECURITY.md](SECURITY.md) lists exactly what each service sees.
+
+## What else is in it?
+
+- **Three designs.** **Classic** keeps your inputs and apps in rows under their headings.
+  **Dock** puts the first of your TV apps on a band at the bottom of the first screen, in four
+  sizes, with the rest one press down. **Compact** is smaller and flat: more on each screen,
+  with no zoom or animation. Settings → Home screen → Design.
+- **Backgrounds.** Eight colours, eight built-in landscapes (four drawn, four photos),
+  [your own photo](#your-own-background-photo), or Bing's image of the day.
 - **HDMI and Composite inputs as tiles**, so switching source is one press from home.
 - **A Live TV tile** on TVs with a built-in tuner, while Amazon's Live TV app is switched
   on. It opens Live TV on the last channel you watched. **Live TV first** (Settings → Home
   screen) makes it a large tile at the top, and the Home button always lands on it.
 - **Apps in the order you use them**, counted on the TV itself, or A–Z. **Pin** the ones
   you want first: press MENU on a tile (or hold Select) for its menu, then **Pin to front**
-  or **Move**. Pinned tiles lead their row in the order you set; the rest follow the sort.
-- **Hide anything** you do not want to see, from the same menu.
+  or **Move**. **Hide** anything you do not want to see from the same menu.
 - **Rename an input** from the same menu, so HDMI 1 can read PlayStation. The tile keeps
   its place and its icon.
-- **Pick a background** in Settings: the blue gradient, a few darker ones, plain black for
-  OLED screens and night viewing, eight built-in **landscapes** (four drawn, four photos),
-  [your own photo](#your-own-background-photo), or Bing's image of the day. Bing is optional,
-  follows the TV's region or a chosen market, checks when Homestead opens, then waits until
-  Bing's next image is due, and keeps its last downloaded image offline.
 - **Optional extras** on the Settings → Home screen page, all off until you switch them on: a
   greeting and the date at the top, non-TV apps as wide tiles, all apps in one row instead
   of TV apps and the rest apart, and Fire TV's own icons for Amazon Home, Settings and TV
   Health.
 - **Fire TV's own settings screens** (Settings → Fire TV settings): Network, Controllers &
   Bluetooth, Applications, My Fire TV, Display mirroring, Equipment control, Help and the
-  rest, each opened straight from Homestead where the TV allows it, with optional shortcuts
-  to them on the home screen or in a bar at the top.
-- **In English, French, German, Spanish or Traditional Chinese**, following the TV's language, or pick one under
-  Settings → Language.
+  rest, each opened straight from Emberpick where the TV allows it.
 - **Settings opens over the home screen**, so changes to the background, columns, clock and
-  sections show behind it as you make them. Larger pages explain the selected row beside
-  the list.
-- **TV Health** shows the state of the TV (animation speed, ad-tracking settings, the
-  screensaver, which Amazon telemetry packages are running, free memory and storage). Each
-  setting it flags can be fixed with one press.
-- **Debloat** switches off dozens of vetted Amazon packages, each with a plain-English
-  description of what it does. Nothing is uninstalled and no data is deleted, and any
-  package can be switched back on from the same page. A few packages are protected by
-  Fire OS and cannot be switched off by any app. On TVs where Home would then come
-  straight to Homestead (not Fire OS 7), Amazon's launcher itself can be switched off too;
-  it is marked risky, takes two presses and is never part of the one-press buttons.
+  sections show behind it as you make them.
+- **Settings backup.** Your settings, ratings and lists are saved to
+  `/sdcard/Emberpick/settings-backup.json` and come back after a reinstall. This needs storage
+  access to be granted; see [SECURITY.md](SECURITY.md).
 - **No computer needed.** The on-device tunnel lets the app switch on the Home button,
   grant itself the permissions it needs and run Debloat, all from the remote. It is off
   until you turn it on and shuts down when the work is done. A few commands from a
@@ -86,36 +103,37 @@ they are under Settings → Home screen → Design, and Settings → Background.
   Settings is out of sight, nothing can be hidden by accident, and there are no update
   pop-ups.
 
-## Verified on
+## Device testing
 
-Real hardware, not emulators:
+Emberpick 1.0.0 was built and signed, and its recommendation ranking has a replay test
+(`tools/TestForYou.java`). **It has not yet been run end to end on a Fire TV.** The launcher,
+Home-button, Debloat and setup code come from the project Emberpick is derived from (see
+[Origin and credits](#origin-and-credits)), and the table below is the testing reported there,
+on real hardware, before it was renamed. Treat it as the best evidence available, not as a
+test of this release.
 
-| Device | Model | Fire OS | Verified |
+| Device | Model | Fire OS | Reported there |
 |---|---|---|---|
-| Insignia F30-Series Fire TV Edition | `AFTDCT31` | 7.7.1.5 | **Everything**: launcher, Home button, HDMI/Composite tiles, Settings, TV Health, Debloat, and setup without a computer |
-| Amazon Fire TV Stick | `AFTSSS` | 7.7.1.6 | **Setup without a computer**: key approval, permissions, automatic shutdown of the tunnel |
-| Amazon Fire TV Stick 4K (2nd gen) | `AFTKM` | 8.1.8.5 | **Reported by a user, not tested here**: Home button, Debloat (28 packages switched off; Fire OS 8 protects a few more than Fire OS 7), several reboots, and a background photo sent from a computer (1.2.9). Set up from a computer. |
-| Hisense 65U65SFC Pro (Fire TV Edition) | `AFTCIBFBD1` | 8.1.8.0 | **Reported by a user, not tested here**: Home button, Debloat, a full reboot, and the fix for repeated package events (1.2.3 and later). Set up from a computer. |
-| TCL 40V5D (Fire TV Edition) | `AFTTIFB900` | 14 (build SL14SHIP1021.86N) | **Reported by a user, not tested here**: Home button, Debloat, TV Health, a full reboot, HDMI/Composite tiles, and setup from a computer. Amazon's launcher switched off and back on, with Home going straight to Homestead after a reboot (1.6.11). |
-| Panasonic OLED Fire TV TV-65Z95BGT | `AFTGOLDFF` | 8.1.8.5 | **Reported by a user, not tested here**: Home button, setup without a computer, TV Health, Debloat (still applied after a reboot), and HDMI inputs. |
+| Insignia F30-Series Fire TV Edition | `AFTDCT31` | 7.7.1.5 | Everything: launcher, Home button, HDMI/Composite tiles, Settings, TV Health, Debloat, and setup without a computer |
+| Amazon Fire TV Stick | `AFTSSS` | 7.7.1.6 | Setup without a computer: key approval, permissions, automatic shutdown of the tunnel |
+| Amazon Fire TV Stick 4K (2nd gen) | `AFTKM` | 8.1.8.5 | User report: Home button, Debloat, several reboots, a background photo sent from a computer |
+| Hisense 65U65SFC Pro (Fire TV Edition) | `AFTCIBFBD1` | 8.1.8.0 | User report: Home button, Debloat, a full reboot |
+| TCL 40V5D (Fire TV Edition) | `AFTTIFB900` | 14 (build SL14SHIP1021.86N) | User report: Home button, Debloat, TV Health, a full reboot, HDMI/Composite tiles; Amazon's launcher switched off and back on |
+| Panasonic OLED Fire TV TV-65Z95BGT | `AFTGOLDFF` | 8.1.8.5 | User report: Home button, setup without a computer, TV Health, Debloat, HDMI inputs |
 
-The first two run Android 9 and were tested by the maintainer. The last four are user
-reports: three on Fire OS 8 (Android 11), one on Fire OS 14. Other devices are *expected* to
-work but are unverified.
-
-Debloat's list of packages was checked by hand on the Insignia TV above. Other models
-and Fire OS versions may use different package names. Anything on the list that your TV
-does not have is shown as "not present" and skipped, and packages the list does not know
-about are only reachable through **Browse every system app**, which locks anything the
-system is using but cannot tell you what is safe to switch off. If
-your TV's packages differ, please open an issue with your model and the output of
-`adb shell pm list packages -s` (system packages only, so it does not list the apps you
-installed).
+Other devices are *expected* to work but are unverified. Debloat's list of packages was
+checked by hand on the Insignia TV above. Other models and Fire OS versions may use
+different package names. Anything on the list that your TV does not have is shown as "not
+present" and skipped, and packages the list does not know about are only reachable through
+**Browse every system app**, which locks anything the system is using but cannot tell you what
+is safe to switch off. If your TV's packages differ, please open an issue with your model and
+the output of `adb shell pm list packages -s` (system packages only, so it does not list the
+apps you installed).
 
 ## Install
 
-Download `homestead.apk` from the [latest release](https://github.com/Sarg338/Homestead/releases/latest)
-and sideload it: `adb install homestead.apk` from a computer, or the Downloader app on the
+Download `emberpick.apk` from the [latest release](https://github.com/pwdbymoral/emberpick/releases/latest)
+and sideload it: `adb install emberpick.apk` from a computer, or the Downloader app on the
 TV. When its home screen comes up, the app checks that release page (at most once a day,
 and never in [Simple mode](#setting-it-up-for-someone-else)) and shows a new version once,
 with **Install now**, **Later** and **Skip this version**.
@@ -123,15 +141,15 @@ Settings → **Check for updates** checks straight away. It never installs one u
 **Install now**.
 
 Without the on-device tunnel, an update goes through Fire OS's installer, which first needs
-Homestead allowed to install apps: in the TV's Settings, **Device & Software** (**My Fire TV**
-on some models) → **Developer options** → **Install unknown apps** → **Homestead**. The
+Emberpick allowed to install apps: in the TV's Settings, **Device & Software** (**My Fire TV**
+on some models) → **Developer options** → **Install unknown apps** → **Emberpick**. The
 update page tells you when this is needed.
 
 ## Setup
 
-Fire OS does not list Homestead under Settings → Accessibility, so the Home button has to
+Fire OS does not list Emberpick under Settings → Accessibility, so the Home button has to
 be switched on over ADB, the TV's debugging connection. You can do that from the TV itself
-or from a computer. Without it Homestead still works as an app you open from Amazon's app
+or from a computer. Without it Emberpick still works as an app you open from Amazon's app
 row; only the Home button needs it.
 
 The accessibility service is how the app learns that Home was pressed. It sees only which
@@ -142,14 +160,14 @@ app came to the front: it cannot read what is on screen and does not receive key
 1. Turn on **ADB debugging** under Settings → My Fire TV → Developer options. If Developer
    options is not there, open My Fire TV → About and press Select on the device name seven
    times.
-2. Open **Homestead** from Amazon's app row. The first-run setup walks you through the
+2. Open **Emberpick** from Amazon's app row. The first-run setup walks you through the
    rest, then lets you choose the design and the background with your own home screen
    beside the choices. Later, the same steps are under **Settings** → **Setup**, and
    **Run setup again** in Settings opens the guide from the start.
 3. Select **Set it up** (or **On-device tunnel (advanced)** in Setup) and accept Android's
    VPN prompt. In both prompts, press Down to reach OK.
 4. The TV asks whether to allow the app's ADB key. Check that the fingerprint matches the
-   one Homestead shows, tick **Always allow from this computer**, then select OK. Without
+   one Emberpick shows, tick **Always allow from this computer**, then select OK. Without
    the tick, the TV asks again every time the app connects.
 5. The first-run setup then switches the Home button on by itself. In Setup, select
    **Finish setup automatically**, which also grants the permissions TV Health, Debloat
@@ -159,36 +177,36 @@ app came to the front: it cannot read what is on screen and does not receive key
 The tunnel runs only while the app is making changes and shuts itself off afterwards.
 [SECURITY.md](SECURITY.md) explains what the app can access and what goes over the network.
 Some Amazon packages switch themselves back on after a restart; with **Re-apply after
-reboot** on (the default), Homestead switches them off again about a minute after the TV
+reboot** on (the default), Emberpick switches them off again about a minute after the TV
 starts, which needs ADB debugging left on. Firmware updates can also switch packages back
 on; with **Warn if the system undoes Debloat** on (off by default), the home screen shows a
 tile for ten seconds offering to switch them off again.
 
 If the Home button ever goes back to Amazon's home screen, for example after an update,
-select **Finish setup automatically** again. If you set Homestead up before version 1.2, run
+select **Finish setup automatically** again. If you set Emberpick up before version 1.2, run
 it once more so Home also works while Amazon's home screen is showing.
 
 ### From a computer
 
 ```sh
 adb connect <your TV's address>          # shown on the Commands page in the app
-adb shell settings put secure enabled_accessibility_services com.homestead.launcher/com.homestead.launcher.HomeRedirectService
+adb shell settings put secure enabled_accessibility_services app.emberpick.launcher/app.emberpick.launcher.HomeRedirectService
 adb shell settings put secure accessibility_enabled 1
-adb shell pm grant com.homestead.launcher android.permission.WRITE_SECURE_SETTINGS
-adb shell pm grant com.homestead.launcher android.permission.READ_LOGS
+adb shell pm grant app.emberpick.launcher android.permission.WRITE_SECURE_SETTINGS
+adb shell pm grant app.emberpick.launcher android.permission.READ_LOGS
 ```
 
 The first two commands switch the Home button on; the first replaces any other
 accessibility service you have switched on. The first grant lets TV Health change settings
-from the remote. The second lets Homestead catch the Home press early, so Amazon's home
+from the remote. The second lets Emberpick catch the Home press early, so Amazon's home
 screen does not flash first, and makes Home work while Amazon's home screen is showing.
 On Fire OS 6, which refuses the accessibility service, also run
 
 ```sh
-adb shell appops set com.homestead.launcher SYSTEM_ALERT_WINDOW allow
+adb shell appops set app.emberpick.launcher SYSTEM_ALERT_WINDOW allow
 ```
 
-so Homestead can show its grid at once instead of after Fire OS's few seconds' hold (see
+so Emberpick can show its grid at once instead of after Fire OS's few seconds' hold (see
 [How the Home button works](#how-the-home-button-works)).
 To switch packages off, open **Commands for a computer** in the app: it lists exactly the
 commands still needed on your TV.
@@ -204,7 +222,7 @@ kept while a landscape is shown, and selecting **Photo** brings it back.
 
 Save a JPEG or PNG to the TV's Download folder; the Downloader app and the Silk browser both
 save there. Then open Settings → Background → **Choose a photo on this TV**, pick the picture, and it
-becomes the background. Homestead looks in Download and hands the picture over through its
+becomes the background. Emberpick looks in Download and hands the picture over through its
 on-device tunnel, so this needs the tunnel set up (see [Setup](#setup)) but no storage
 permission. Pictures whose names contain characters other than letters, numbers, spaces,
 dots, dashes, brackets or `+` are not listed, and the page says how many were left out:
@@ -213,12 +231,12 @@ the name goes into a shell command, so anything unusual is skipped rather than e
 ### From a computer
 
 Send a JPEG or PNG to the TV from a computer, in two steps. The first copies it to the TV's
-Download folder; the second hands it to Homestead, which keeps its own copy in private
+Download folder; the second hands it to Emberpick, which keeps its own copy in private
 storage. No storage permission is needed, and this works on Fire OS 7 and 8:
 
 ```sh
 adb push background.jpg /sdcard/Download/
-adb shell "content write --uri content://com.homestead.launcher.background/photo < /sdcard/Download/background.jpg"
+adb shell "content write --uri content://app.emberpick.launcher.background/photo < /sdcard/Download/background.jpg"
 ```
 
 Then open Settings → **Background** and select **Photo** in the list. Any size or shape
@@ -228,19 +246,19 @@ memory. **Photo dimming** darkens it (Off, Light or Dark) so the labels stay rea
 Light is the default.
 
 - **To change the picture**, run both commands again with the new file. It shows on the
-  next Home press. Homestead only replaces the old picture once the new one has arrived
+  next Home press. Emberpick only replaces the old picture once the new one has arrived
   whole and reads as an image; anything else is discarded, and the log says why.
-- **To remove it:** `adb shell content delete --uri content://com.homestead.launcher.background/photo`.
+- **To remove it:** `adb shell content delete --uri content://app.emberpick.launcher.background/photo`.
   The background is then black, and the Settings row says there is no file.
 - Run the second command on the TV, as shown, rather than piping the file from your
   computer (`adb shell "content write …" < background.jpg`): piped from a Windows computer,
   the file arrived damaged in testing.
-- Up to 1.7.1 a picture could also be copied straight into Homestead's folder on the TV's
+- Up to 1.7.1 a picture could also be copied straight into Emberpick's folder on the TV's
   shared storage. That folder is no longer read, because any app with the storage permission
   can write to it. A picture already there is kept: the first time 1.7.2 starts it is copied
-  into Homestead's private storage.
+  into Emberpick's private storage.
 
-The picture is removed when Homestead is uninstalled.
+The picture is removed when Emberpick is uninstalled.
 
 ## Setting it up for someone else
 
@@ -254,7 +272,7 @@ the TV is for someone who just wants to watch it, such as a parent or grandparen
   Hide what you want before you switch it on, or open Settings to change it later.
 - **The design you chose stays.** With Dock, the bar at the top keeps its clock and date
   and loses its buttons.
-- **No update pop-ups.** Homestead does not check for updates by itself; use *Check for
+- **No update pop-ups.** Emberpick does not check for updates by itself; use *Check for
   updates* in Settings when you visit.
 - **When turned on during setup, it switches off Debloat's safe list** (what the *Switch off
   everything marked safe* button does: ads, telemetry, tutorials and demo content), except
@@ -265,28 +283,28 @@ the TV is for someone who just wants to watch it, such as a parent or grandparen
 
 Things to know before you leave the TV:
 
-- If Fire OS ever switches Homestead's Home button off (it can after a Fire OS update),
+- If Fire OS ever switches Emberpick's Home button off (it can after a Fire OS update),
   the *Finish setup* page appears on its own. That page is the sign the TV needs you.
 - Some Android versions forget an "Always allow" debugging key that has not been used for
   some days. If that happens and **Re-apply after reboot** later needs to switch something
   off again, the TV's key prompt could appear on screen. This has not been seen on the test
   TV (Fire OS 7) and has not been tested on Fire OS 8.
 
-## Removing Homestead
+## Removing Emberpick
 
 1. Open **Debloat** and select **Undo everything this app switched off**. This switches
-   back on exactly the packages Homestead turned off. Uninstalling the app does *not* do
+   back on exactly the packages Emberpick turned off. Uninstalling the app does *not* do
    this for you. If you switched off Amazon's launcher, this step matters most: without
    it the TV is left with no home screen until a computer switches the launcher back on.
 2. If you used the on-device tunnel, select **Forget our key** in Setup, then revoke the
    TV's copy under Settings → My Fire TV → Developer options, and turn ADB debugging off.
-3. Uninstall Homestead under Settings → Applications → Manage Installed Applications.
+3. Uninstall Emberpick under Settings → Applications → Manage Installed Applications.
 
 Uninstalling also removes the accessibility service, so the Home button goes back to
 Amazon's home screen straight away.
 
-**To keep Homestead but give the Home button back to Amazon,** select **Turn off the Home
-button** in Settings or Setup (press it twice to confirm). Homestead stays installed as an
+**To keep Emberpick but give the Home button back to Amazon,** select **Turn off the Home
+button** in Settings or Setup (press it twice to confirm). Emberpick stays installed as an
 ordinary app. **Re-apply after reboot** stops while the Home button is off. To turn it back
 on, select **Finish setup automatically** in Setup, which needs ADB debugging still on. This
 switch needs Fire OS 6 or later. To visit Amazon's home screen for a moment without turning
@@ -295,10 +313,10 @@ anything off, use the **Amazon Home** tile.
 ## How the Home button works
 
 Fire OS does not let any app replace Amazon's launcher as the system home screen, so
-Homestead uses an accessibility service to notice when Amazon's launcher comes to the
+Emberpick uses an accessibility service to notice when Amazon's launcher comes to the
 front, and covers it straight away.
 
-Fire OS holds back app launches for several seconds after a Home press, so Homestead shows
+Fire OS holds back app launches for several seconds after a Home press, so Emberpick shows
 its home screen as an overlay window, which is not held back. Its normal screen takes over
 once Fire OS allows it, keeping the selected tile, the scroll position and any page you
 opened, such as Settings.
@@ -317,7 +335,7 @@ Fire OS 6 does not bind third-party accessibility services at all, so there the 
 alone notices the Home press, and the overlay is a system-alert window, which needs
 `SYSTEM_ALERT_WINDOW` (`appops set ... SYSTEM_ALERT_WINDOW allow`). Nothing an app can do on
 Fire OS 6 lifts the hold on app launches (a `PendingIntent`, an alarm and moving a task are
-held too), and without the overlay Homestead appears only after it. While the overlay
+held too), and without the overlay Emberpick appears only after it. While the overlay
 is in use, the Home watch runs as a foreground service, so it is not slowed down while
 another app is in front. An app picked on the overlay starts when the hold ends; the overlay
 stays until it has had time to draw, since Fire OS 6 does not let apps read when another
@@ -329,20 +347,20 @@ app's window is drawn.
   Home does nothing while Amazon's home screen is already showing (open any app, then press
   Home). Setup grants it.
 - **With it, the screen can still go black for a moment** between the app you leave and
-  Homestead: usually under a quarter of a second, longer on the first press after an
-  update. Pressing Home while Homestead itself is in front can still show Amazon's home
+  Emberpick: usually under a quarter of a second, longer on the first press after an
+  update. Pressing Home while Emberpick itself is in front can still show Amazon's home
   briefly, because Amazon's screen comes back quickly from there.
-- **The Amazon Home tile pauses Homestead for 30 seconds.** After that, Homestead may take
+- **The Amazon Home tile pauses Emberpick for 30 seconds.** After that, Emberpick may take
   over again while you are still browsing Amazon's home screen. Pressing Home brings
-  Homestead back at any time.
-- **On Fire OS 7, Back from a Settings page can land on Homestead.** Amazon's main Settings
+  Emberpick back at any time.
+- **On Fire OS 7, Back from a Settings page can land on Emberpick.** Amazon's main Settings
   screen there is a tab of its home screen, so going back to it from a page such as Network
   looks the same as going home. Open Settings again to carry on.
 
 ## Building
 
-Only needed if you want to build the app from source; to use Homestead, install the signed
-`homestead.apk` from the [releases](https://github.com/Sarg338/Homestead/releases/latest).
+Only needed if you want to build the app from source; to use Emberpick, install the signed
+`emberpick.apk` from the [releases](https://github.com/pwdbymoral/emberpick/releases/latest).
 No Gradle, no dependencies, under ten seconds:
 
 ```sh
@@ -366,8 +384,8 @@ The build also draws the four `assets/landscape_drawn_*.jpg` pictures with
 not committed. The four photos beside them are.
 
 Needs the Android SDK (`build-tools/36.1.0`, `platforms/android-34`) and a JDK. The signing
-key is **not** in this repository; `build.sh` looks for `~/.homestead-keys/` or the
-`HOMESTEAD_KEYSTORE` / `HOMESTEAD_KEYPASS` environment variables (to make your own key,
+key is **not** in this repository; `build.sh` looks for `~/.emberpick-keys/` or the
+`EMBERPICK_KEYSTORE` / `EMBERPICK_KEYPASS` environment variables (to make your own key,
 see [Building and signing your own copy](#building-and-signing-your-own-copy)). Set
 `ADB_TARGET` to your TV's `ip:port` for `./build.sh install`.
 
@@ -380,7 +398,7 @@ Notes for coding agents, and for anyone else picking this repository up cold.
 
 ### Where things are
 
-There is no Gradle; everything is in `src/com/homestead/launcher/`. Each class starts with a
+There is no Gradle; everything is in `src/app/emberpick/launcher/`. Each class starts with a
 comment explaining why it exists. Read it before changing the class.
 
 | Area | Classes |
@@ -403,15 +421,15 @@ macOS, but those are untested. `minSdk` is 22 and `targetSdk` is 28. Do not rais
 The release signing key is not in the repository. To build your own, make a key once:
 
 ```sh
-mkdir -p ~/.homestead-keys
-keytool -genkeypair -keystore ~/.homestead-keys/homestead-release.keystore \
-  -alias homestead -keyalg RSA -keysize 2048 -validity 10000
-export HOMESTEAD_KEYPASS='<the password you chose>'
+mkdir -p ~/.emberpick-keys
+keytool -genkeypair -keystore ~/.emberpick-keys/emberpick-release.keystore \
+  -alias emberpick -keyalg RSA -keysize 2048 -validity 10000
+export EMBERPICK_KEYPASS='<the password you chose>'
 ./build.sh
 ```
 
 A build signed with your own key cannot install over an official one (or the other way
-round), so uninstall first. Uninstalling loses Homestead's record of what it switched off,
+round), so uninstall first. Uninstalling loses Emberpick's record of what it switched off,
 so run **Undo everything this app switched off** in Debloat before you do.
 
 ### Debugging on a TV
@@ -422,9 +440,9 @@ entry) does not exist on an emulator or stock Android.
 
 ```sh
 adb connect <tv-ip>:5555
-adb logcat -s Homestead                                        # every log line uses this tag
+adb logcat -s Emberpick                                        # every log line uses this tag
 adb shell settings get secure enabled_accessibility_services   # is the Home button switched on?
-adb shell dumpsys accessibility                                # ...and running? look for label=Homestead
+adb shell dumpsys accessibility                                # ...and running? look for label=Emberpick
 adb shell dumpsys activity activities | grep mResumedActivity  # what is on screen
 adb shell pm list packages -d                                  # what is switched off
 adb exec-out screencap -p > screen.png
@@ -453,10 +471,10 @@ Things that look like bugs but are Fire OS:
 - Some Amazon apps, such as Luna, handle Home themselves (`CustomHomeButtonHandler:
   Bypassing HOME key` in the log) and then start the home screen under their own uid, so a
   HOME start from the app in front counts as a press too. That hook needs an Amazon-only
-  permission, so Homestead cannot use it for its own screens.
+  permission, so Emberpick cannot use it for its own screens.
 - Amazon's Settings opens by starting the home screen under its own uid
   (`com.amazon.tv.settings.v2`), then its settings page. That HOME start is not a press, and
-  for a few seconds after it Amazon's home windows do not bring Homestead back.
+  for a few seconds after it Amazon's home windows do not bring Emberpick back.
 - Fire OS refuses an ADB connection that starts on the TV itself; that is why the tunnel
   exists. The connection over Wi-Fi from a computer also drops often, so reconnect before
   each command when scripting.
@@ -464,9 +482,9 @@ Things that look like bugs but are Fire OS:
   package". Batches carry on past it, and TV Health counts those as protected.
 - In the system VPN and USB-debugging prompts, no button has focus at first. Press Down to
   reach OK.
-- `uiautomator dump` cannot read Homestead's windows. Use screenshots.
+- `uiautomator dump` cannot read Emberpick's windows. Use screenshots.
 
-Homestead pauses the Home redirect while the user is on a setup screen (settings, VPN
+Emberpick pauses the Home redirect while the user is on a setup screen (settings, VPN
 prompt, key prompt), and lifts the pause when they come back. If Home "does nothing" during
 testing, check whether a pause is active before suspecting the service.
 
@@ -486,9 +504,9 @@ testing, check whether a pause is active before suspecting the service.
 - Describe only what you have tested. "Should work on X" belongs in a pull request
   description, not in the README.
 
-### Verified Homestead on a device not in the table?
+### Tested Emberpick on a device not in the table?
 
-Open a pull request that adds a row to **Verified on** above:
+Open a pull request that adds a row to **Device testing** above:
 
 - the device's name;
 - the model, from `adb shell getprop ro.product.model`;
@@ -500,11 +518,31 @@ Amazon packages the list does not know about, attach the output of
 `adb shell pm list packages -s` (system packages only, so it does not list the apps you
 installed).
 
+
 ## Licence
 
-GPL-3.0-or-later. See [LICENSE](LICENSE).
+GPL-3.0-or-later. See [LICENSE](LICENSE). This notice and the copyright lines in the source
+files, including "Copyright (C) 2026 Homestead contributors", stay as they are; see
+[NOTICE](NOTICE).
 
 This app can change system settings and package states on your television. Keeping it
 copyleft means anyone shipping a modified build has to publish what they changed, and you
 can read exactly what it does before you let it near your TV. That matters more here than
 it would for an ordinary app.
+
+## Data sources and trademarks
+
+Catalogue by [Cinemeta](https://v3-cinemeta.strem.io) (Stremio), pictures by Metahub, and
+where to watch by [JustWatch](https://www.justwatch.com) (unofficial API, no affiliation).
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+Amazon, Fire TV and Fire OS are trademarks of Amazon.com, Inc. Emberpick is an independent
+project and is not affiliated with, endorsed by or sponsored by Amazon, TMDB, JustWatch or
+Stremio.
+
+## Origin and credits
+
+Emberpick began as a copy of [Homestead](https://github.com/Sarg338/Homestead) by Sarg338 and
+its contributors, a Fire TV launcher licensed GPL-3.0-or-later, and keeps its launcher,
+Home-button, Debloat and TV Health code. Thank you to them. What was added or changed here,
+and when, is in [NOTICE](NOTICE) and in this repository's history, which includes the
+original commits.

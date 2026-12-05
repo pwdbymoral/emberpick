@@ -1,5 +1,5 @@
 /*
- * Homestead - a replacement home screen for Fire TV.
+ * Emberpick - a replacement home screen for Fire TV.
  * Copyright (C) 2026 Homestead contributors
  *
  * This program is free software: you can redistribute it and/or modify it under the terms
@@ -66,7 +66,7 @@ public final class MakeArt {
 
         g.setColor(Color.WHITE);
         g.setFont(pick(Font.BOLD, h * 0.17f));
-        g.drawString("Homestead", w * 0.40f, h * 0.55f);
+        g.drawString("Emberpick", w * 0.40f, h * 0.55f);
 
         g.setColor(new Color(255, 255, 255, 170));
         g.setFont(pick(Font.PLAIN, h * 0.082f));

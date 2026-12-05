@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Homestead</string>
-    <string name="service_desc">Redirige el botón Inicio a Homestead en lugar del lanzador de Amazon.</string>
+    <string name="app_name">Emberpick</string>
+    <string name="service_desc">Redirige el botón Inicio a Emberpick en lugar del lanzador de Amazon.</string>
     <string name="home_livetv">TV en directo</string>
     <string name="home_livetv_hint">Pulsa OK para ver</string>
     <string name="home_livetv_failed">La TV en directo no está disponible</string>
@@ -71,7 +71,7 @@
     <string name="set_bg">Fondo</string>
     <string name="set_bg_help">El color o la foto detrás de la pantalla de inicio.</string>
     <string name="set_lang">Idioma</string>
-    <string name="set_lang_help">El idioma de las pantallas de Homestead. «Idioma del televisor» sigue los ajustes del televisor.</string>
+    <string name="set_lang_help">El idioma de las pantallas de Emberpick. «Idioma del televisor» sigue los ajustes del televisor.</string>
     <string name="set_simple">Modo sencillo</string>
     <string name="set_simple_note">Para un televisor configurado para otra persona: se ocultan los mosaicos Ajustes y Estado del televisor (pulsa MENU cinco veces en el inicio para abrir Ajustes), MENU y la pulsación prolongada dejan de ocultar mosaicos y no aparecen avisos de actualización; puedes buscar actualizaciones abajo. No cambia Apps innecesarias.</string>
     <string name="set_system">Sistema</string>
@@ -125,7 +125,7 @@
     <string name="setup_sub">Lo que necesita este lanzador y cómo activarlo</string>
     <string name="setup_status">Estado</string>
     <string name="setup_svc">Redirección del botón Inicio</string>
-    <string name="setup_svc_help">Fire OS no incluye Homestead en Ajustes, Accesibilidad, por lo que la redirección se activa mediante la conexión de depuración del televisor: desde este televisor con «Finalizar configuración automáticamente», abajo, o desde un ordenador con «Comandos para un ordenador».\n\nSin ella, Homestead sigue funcionando como una app que abres tú mismo; solo el botón Inicio la necesita.\n\nSi el botón Inicio vuelve a abrir el inicio de Amazon, por ejemplo después de una actualización, ejecuta de nuevo «Finalizar configuración automáticamente».</string>
+    <string name="setup_svc_help">Fire OS no incluye Emberpick en Ajustes, Accesibilidad, por lo que la redirección se activa mediante la conexión de depuración del televisor: desde este televisor con «Finalizar configuración automáticamente», abajo, o desde un ordenador con «Comandos para un ordenador».\n\nSin ella, Emberpick sigue funcionando como una app que abres tú mismo; solo el botón Inicio la necesita.\n\nSi el botón Inicio vuelve a abrir el inicio de Amazon, por ejemplo después de una actualización, ejecuta de nuevo «Finalizar configuración automáticamente».</string>
     <string name="setup_ovl">Inicio instantáneo</string>
     <string name="setup_use">Orden de las apps</string>
     <string name="setup_adb">Configurar este televisor</string>
@@ -159,7 +159,7 @@
     <string name="setup_needs_computer">requiere un ordenador</string>
     <string name="setup_press_again">pulsa de nuevo para desactivarlo</string>
     <string name="setup_could_not">no se ha podido; inténtalo de nuevo</string>
-    <string name="setup_svc_help_fo6">Fire OS 6 no permite que Homestead redirija el botón Inicio, así que Homestead detecta su pulsación y se abre. Fire OS retrasa unos segundos la apertura de otras apps tras pulsar Inicio. Con el permiso de superposición, Homestead muestra su cuadrícula al instante y cubre esa espera; sin él, primero aparece el inicio de Amazon.\n\nEsto requiere el permiso READ_LOGS, y SYSTEM_ALERT_WINDOW para la superposición, que se conceden desde un ordenador con «Comandos para un ordenador». Si has desactivado el botón Inicio, selecciona esta fila para reactivarlo; no necesitas ordenador.</string>
+    <string name="setup_svc_help_fo6">Fire OS 6 no permite que Emberpick redirija el botón Inicio, así que Emberpick detecta su pulsación y se abre. Fire OS retrasa unos segundos la apertura de otras apps tras pulsar Inicio. Con el permiso de superposición, Emberpick muestra su cuadrícula al instante y cubre esa espera; sin él, primero aparece el inicio de Amazon.\n\nEsto requiere el permiso READ_LOGS, y SYSTEM_ALERT_WINDOW para la superposición, que se conceden desde un ordenador con «Comandos para un ordenador». Si has desactivado el botón Inicio, selecciona esta fila para reactivarlo; no necesitas ordenador.</string>
     <string name="setup_turn_off_help_fo6">Al desactivarlo, Inicio vuelve inmediatamente al inicio de Amazon. Para reactivarlo, selecciona «Redirección del botón Inicio» en la parte superior de Configuración; no necesitas ordenador. Pulsa dos veces para confirmar.</string>
     <string name="setup_on_fo6">activado (Fire OS 6)</string>
     <string name="setup_off_select">desactivado; selecciona para activar</string>
@@ -207,17 +207,17 @@
     <string name="onb_pill_linked">Ya conectado</string>
     <string name="onb_continue">Continuar</string>
     <string name="onb_dbg_title">Activar la depuración ADB</string>
-    <string name="onb_dbg_body">Homestead se configura mediante el servicio de depuración del propio televisor, así que no necesitas ordenador. Ese servicio es un ajuste de Fire OS y debe estar activado primero.</string>
+    <string name="onb_dbg_body">Emberpick se configura mediante el servicio de depuración del propio televisor, así que no necesitas ordenador. Ese servicio es un ajuste de Fire OS y debe estar activado primero.</string>
     <string name="onb_dbg_step1">Pulsa Abrir Mi Fire TV y elige Opciones para desarrolladores</string>
     <string name="onb_dbg_step2">Activa la depuración ADB y pulsa Atrás hasta volver aquí</string>
     <string name="onb_dbg_note">¿No aparecen las opciones para desarrolladores? En Mi Fire TV, abre Información y pulsa Seleccionar siete veces sobre el nombre del televisor.</string>
     <string name="onb_dbg_on">La depuración ADB está activada</string>
     <string name="onb_dbg_off">La depuración ADB está desactivada</string>
     <string name="onb_home_title">Activar la pantalla de inicio</string>
-    <string name="onb_home_body">Fire OS no incluye Homestead en su menú de Accesibilidad, así que la app se activa mediante el servicio de depuración del propio televisor. No necesitas ordenador.</string>
+    <string name="onb_home_body">Fire OS no incluye Emberpick en su menú de Accesibilidad, así que la app se activa mediante el servicio de depuración del propio televisor. No necesitas ordenador.</string>
     <string name="onb_home_step1">Pulsa Configurar. Aparecerán dos solicitudes; en cada una, pulsa Abajo para llegar a Aceptar</string>
     <string name="onb_home_step2">Aprueba el aviso de VPN y después la solicitud de clave del televisor, con «Permitir siempre» marcado</string>
-    <string name="onb_home_note">El aviso de VPN de Android indica que la app podría supervisar el tráfico de red. La conexión de Homestead solo transporta el servicio de depuración del propio televisor y nada sale de él. Para hacerlo más tarde, pulsa Continuar; podrás seguir abriendo Homestead desde la fila de apps de Amazon.</string>
+    <string name="onb_home_note">El aviso de VPN de Android indica que la app podría supervisar el tráfico de red. La conexión de Emberpick solo transporta el servicio de depuración del propio televisor y nada sale de él. Para hacerlo más tarde, pulsa Continuar; podrás seguir abriendo Emberpick desde la fila de apps de Amazon.</string>
     <string name="onb_open_mft">Abrir Mi Fire TV</string>
     <string name="onb_set_up">Configurar</string>
     <string name="onb_adb_title">Permitir que la app limpie tu televisor</string>
@@ -225,7 +225,7 @@
     <string name="onb_adb_step">Pulsa Configurar y aprueba las dos solicitudes. Marca «Permitir siempre» en la segunda</string>
     <string name="onb_adb_step2">Después, si quieres, desactiva la lista segura de Apps innecesarias. No se desinstala nada</string>
     <string name="onb_clean_now">Desactivar la lista segura</string>
-    <string name="onb_adb_note">El aviso de VPN de Android indica que la app podría supervisar el tráfico de red; la VPN de Homestead solo transporta la conexión de depuración del televisor. Solo funciona durante la limpieza y después se desconecta.</string>
+    <string name="onb_adb_note">El aviso de VPN de Android indica que la app podría supervisar el tráfico de red; la VPN de Emberpick solo transporta la conexión de depuración del televisor. Solo funciona durante la limpieza y después se desconecta.</string>
     <string name="onb_simple_1">Ajustes y Estado del televisor están ocultos. Pulsa Menu cinco veces para abrir Ajustes.</string>
     <string name="onb_simple_2">Menu y la pulsación prolongada de Seleccionar ya no ocultan mosaicos.</string>
     <string name="onb_simple_3">Sin avisos de actualización. Busca actualizaciones desde Ajustes.</string>
@@ -353,7 +353,7 @@
     <string name="db_alexa_why">Desactivarlos elimina Alexa: no habrá búsqueda ni temporizadores por voz y el botón del micrófono del mando no hará nada. Todo lo demás seguirá funcionando.</string>
     <string name="db_caution_why">Marcado con precaución: desactivarlo cambia el comportamiento del televisor.</string>
     <string name="db_risky">Arriesgado</string>
-    <string name="db_risky_why">Marcado como arriesgado: nunca se desactiva con los botones de una pulsación ni con el modo sencillo. Solo se ofrece en un televisor que enviaría Inicio directamente a Homestead (no en Fire OS 7, donde Home Starter de Amazon gestiona Inicio). Desactivarlo requiere dos pulsaciones. Para reactivarlo, usa esta fila, «Deshacer todo lo que ha desactivado esta app», o ejecuta desde un ordenador: adb shell pm enable --user 0 %1$s\n\nReactívalo antes de desinstalar Homestead o el televisor se quedará sin pantalla de inicio hasta que un ordenador lo active.</string>
+    <string name="db_risky_why">Marcado como arriesgado: nunca se desactiva con los botones de una pulsación ni con el modo sencillo. Solo se ofrece en un televisor que enviaría Inicio directamente a Emberpick (no en Fire OS 7, donde Home Starter de Amazon gestiona Inicio). Desactivarlo requiere dos pulsaciones. Para reactivarlo, usa esta fila, «Deshacer todo lo que ha desactivado esta app», o ejecuta desde un ordenador: adb shell pm enable --user 0 %1$s\n\nReactívalo antes de desinstalar Emberpick o el televisor se quedará sin pantalla de inicio hasta que un ordenador lo active.</string>
     <string name="db_press_again">pulsa de nuevo para desactivar</string>
     <string name="db_could_not_connect">no se ha podido conectar; inténtalo de nuevo</string>
     <string name="db_protects">Fire OS protege %1$s</string>
@@ -384,7 +384,7 @@
     <string name="db_r_home_other">hay otra app de inicio instalada</string>
     <string name="db_r_home_shared">Inicio compartido con %1$s</string>
     <string name="db_launcher_t">Lanzador de Amazon</string>
-    <string name="db_launcher_n">Inicio abre Homestead directamente, sin superposiciones ni destellos de la pantalla de Amazon. Las funciones exclusivas del inicio de Amazon, como su pantalla de Entradas, dejan de funcionar hasta que lo reactives. Una actualización del firmware puede reactivarlo por su cuenta.</string>
+    <string name="db_launcher_n">Inicio abre Emberpick directamente, sin superposiciones ni destellos de la pantalla de Amazon. Las funciones exclusivas del inicio de Amazon, como su pantalla de Entradas, dejan de funcionar hasta que lo reactives. Una actualización del firmware puede reactivarlo por su cuenta.</string>
     <string name="cmd_sub">Solo los pasos que este televisor no permite hacer a la propia app</string>
     <string name="cmd_connecting">Conectando</string>
     <string name="cmd_no_network">sin red</string>
@@ -397,9 +397,9 @@
     <string name="cmd_wss">Ajustes del sistema</string>
     <string name="cmd_wss_note">Un comando permite cambiar permanentemente todas las filas de Estado del televisor desde el mando:</string>
     <string name="cmd_logs">Detectar antes las pulsaciones de Inicio</string>
-    <string name="cmd_logs_note">Sin esto, el inicio de Amazon aparece un instante al pulsar Inicio y el botón no hace nada si esa pantalla ya está abierta. Homestead solo lo usa para detectar la pulsación de Inicio en el registro del sistema:</string>
-    <string name="cmd_overlay">Mostrar Homestead al instante (Fire OS 6)</string>
-    <string name="cmd_overlay_note">Fire OS retiene las demás apps unos 5 segundos tras pulsar Inicio, así que sin esto aparece primero el inicio de Amazon. Con esto, Homestead muestra su cuadrícula al momento encima y pasa a la app cuando termina la espera:</string>
+    <string name="cmd_logs_note">Sin esto, el inicio de Amazon aparece un instante al pulsar Inicio y el botón no hace nada si esa pantalla ya está abierta. Emberpick solo lo usa para detectar la pulsación de Inicio en el registro del sistema:</string>
+    <string name="cmd_overlay">Mostrar Emberpick al instante (Fire OS 6)</string>
+    <string name="cmd_overlay_note">Fire OS retiene las demás apps unos 5 segundos tras pulsar Inicio, así que sin esto aparece primero el inicio de Amazon. Con esto, Emberpick muestra su cuadrícula al momento encima y pasa a la app cuando termina la espera:</string>
     <string name="cmd_ads">Publicidad y telemetría</string>
     <string name="cmd_running">Aún en ejecución</string>
     <string name="cmd_none">ninguno</string>
@@ -418,11 +418,11 @@
     <string name="upd_downloading_pct">descargando %1$d%%</string>
     <string name="upd_in_installer">en el instalador</string>
     <string name="upd_needs_permission">requiere permiso</string>
-    <string name="upd_not_allowed">Fire OS debe permitir primero que Homestead instale apps. En los ajustes del televisor, abre Dispositivo y software (Mi Fire TV en algunos modelos), Opciones para desarrolladores, Instalar apps desconocidas y activa Homestead. Vuelve aquí y selecciona Instalar ahora. Si el túnel en el dispositivo está configurado, las actualizaciones se instalan sin este paso.</string>
+    <string name="upd_not_allowed">Fire OS debe permitir primero que Emberpick instale apps. En los ajustes del televisor, abre Dispositivo y software (Mi Fire TV en algunos modelos), Opciones para desarrolladores, Instalar apps desconocidas y activa Emberpick. Vuelve aquí y selecciona Instalar ahora. Si el túnel en el dispositivo está configurado, las actualizaciones se instalan sin este paso.</string>
     <string name="upd_failed_short">error</string>
     <string name="upd_later">Más tarde</string>
     <string name="upd_skip">Omitir esta versión</string>
-    <string name="upd_help">Si el túnel en el dispositivo está configurado, las actualizaciones se instalan a través de él sin solicitudes. Si no, se abre el instalador del sistema para confirmar. Homestead solo instala actualizaciones firmadas con la misma clave que tu copia actual.</string>
+    <string name="upd_help">Si el túnel en el dispositivo está configurado, las actualizaciones se instalan a través de él sin solicitudes. Si no, se abre el instalador del sistema para confirmar. Emberpick solo instala actualizaciones firmadas con la misma clave que tu copia actual.</string>
     <string name="upd_whats_new">Novedades</string>
     <string name="upd_checking">comprobando…</string>
     <string name="upd_available">v%1$s disponible</string>
@@ -433,7 +433,7 @@
     <string name="upd_verifying">Verificando</string>
     <string name="upd_bad_signature">Actualización rechazada: su firma no coincide con la de esta app.</string>
     <string name="upd_installing_tunnel">Instalando a través del túnel</string>
-    <string name="upd_installed">Instalada. Homestead se reiniciará con la nueva versión.</string>
+    <string name="upd_installed">Instalada. Emberpick se reiniciará con la nueva versión.</string>
     <string name="upd_install_failed">La instalación ha fallado: %1$s</string>
     <string name="upd_no_installer">No se ha podido abrir el instalador.</string>
     <string name="upd_tunnel_hint">Configura el túnel en el dispositivo para instalar con un toque.</string>
@@ -449,7 +449,7 @@
     <string name="upd_no_cache">no hay directorio de caché para la descarga</string>
     <string name="upd_info_too_large">la información de la versión es demasiado grande</string>
     <string name="photo_sub">Imágenes de la carpeta Download del televisor</string>
-    <string name="photo_note">Guarda primero una imagen en el televisor: tanto Downloader como el navegador Silk guardan archivos en Download. Homestead consulta esa carpeta mediante su túnel en el dispositivo, sin necesitar permiso de almacenamiento.</string>
+    <string name="photo_note">Guarda primero una imagen en el televisor: tanto Downloader como el navegador Silk guardan archivos en Download. Emberpick consulta esa carpeta mediante su túnel en el dispositivo, sin necesitar permiso de almacenamiento.</string>
     <string name="photo_needs_tunnel">requiere el túnel</string>
     <string name="photo_no_tunnel_note">Esto usa el túnel en el dispositivo, que aún no está configurado en este televisor. Actívalo en Configuración o envía una foto desde un ordenador (Ajustes, Fondo incluye los comandos).</string>
     <string name="photo_looking">buscando...</string>
@@ -467,7 +467,7 @@
     <string name="photo_sending">enviando...</string>
     <string name="photo_set">establecida como fondo</string>
     <string name="photo_in_use">en uso</string>
-    <string name="photo_bad">Homestead no puede usar esta imagen</string>
+    <string name="photo_bad">Emberpick no puede usar esta imagen</string>
     <string name="photo_not_used">sin usar</string>
     <string name="photo_no_answer">sin respuesta; inténtalo de nuevo</string>
     <string name="bg_sky">Cielo</string>
@@ -483,7 +483,7 @@
     <string name="bg_landscapes_help">Establece este paisaje como fondo. Se conserva la foto que hayas enviado; elige «Foto» para recuperarla. La atenuación de arriba también se aplica aquí.</string>
     <string name="bg_daily">Fondo de pantalla diario en línea</string>
     <string name="bg_bing">Imagen del día de Bing</string>
-    <string name="bg_bing_help">Muestra la imagen del día de Bing. Homestead busca una nueva al abrirse mediante HTTPS y conserva la última para cuando el televisor no tenga conexión. Tu foto no se modifica.</string>
+    <string name="bg_bing_help">Muestra la imagen del día de Bing. Emberpick busca una nueva al abrirse mediante HTTPS y conserva la última para cuando el televisor no tenga conexión. Tu foto no se modifica.</string>
     <string name="bg_bing_loading">descargando…</string>
     <string name="bg_bing_failed">la descarga ha fallado</string>
     <string name="bg_bing_market">Región de Bing</string>
@@ -635,7 +635,7 @@
     <string name="db_channels_t">Fire TV Channels</string>
     <string name="db_channels_n">La fila de canales gratuitos con anuncios y la entrada En directo.</string>
     <string name="db_livetab_t">Pestaña En directo y guía</string>
-    <string name="db_livetab_n">La pestaña En directo, la guía de canales y el reproductor de TV en directo. Desactivarlo elimina los tres y también el mosaico TV en directo de Homestead. En algunos televisores las entradas HDMI también lo necesitan: sin él muestran una pantalla negra.</string>
+    <string name="db_livetab_n">La pestaña En directo, la guía de canales y el reproductor de TV en directo. Desactivarlo elimina los tres y también el mosaico TV en directo de Emberpick. En algunos televisores las entradas HDMI también lo necesitan: sin él muestran una pantalla negra.</string>
     <string name="db_matter_t">Centro de hogar inteligente Matter</string>
     <string name="db_matter_n">Permite que el televisor actúe como controlador de hogar inteligente Matter.</string>
     <string name="db_ffsprov_t">Aprovisionamiento de Frustration-Free Setup</string>
@@ -656,14 +656,14 @@
     <string name="ftv_choose_help">Las pantallas que se incluyen en la fila.</string>
     <string name="ftv_choose_header">En la fila de accesos directos</string>
     <string name="ftv_choose_off">La fila está desactivada. Actívala con «Fila de accesos directos» en la página anterior.</string>
-    <string name="ftv_launcher_on_help">Desactívalo en Apps innecesarias para que Inicio abra Homestead directamente.</string>
+    <string name="ftv_launcher_on_help">Desactívalo en Apps innecesarias para que Inicio abra Emberpick directamente.</string>
     <string name="ftv_launcher_off_help">Qué cambia mientras está desactivado y cómo acceder a las pantallas que lo necesitan.</string>
     <string name="ftv_watch">Avisar si el sistema deshace la limpieza</string>
     <string name="ftv_watch_help">Si una actualización reactiva algo que Apps innecesarias había desactivado, el inicio lo muestra durante 10 segundos y OK permite desactivarlo otra vez.</string>
     <string name="ftv_rest_what">Qué ocurrirá</string>
     <string name="ftv_rest_1">1. Se reactiva el lanzador de Amazon mediante la conexión ADB.</string>
     <string name="ftv_rest_2">2. Se abre el menú de ajustes de Amazon. Cambia lo que necesites.</string>
-    <string name="ftv_rest_3">3. Pulsa Inicio cuando termines. Homestead vuelve a cubrir el inicio de Amazon y muestra arriba un mosaico indicando que el lanzador se ha reactivado. Pulsa OK sobre él para volver a desactivarlo.</string>
+    <string name="ftv_rest_3">3. Pulsa Inicio cuando termines. Emberpick vuelve a cubrir el inicio de Amazon y muestra arriba un mosaico indicando que el lanzador se ha reactivado. Pulsa OK sobre él para volver a desactivarlo.</string>
     <string name="ftv_rest_cost">Qué implica dejarlo activado</string>
     <string name="ftv_rest_cost_note">Con el lanzador de Amazon activado, Inicio vuelve a pasar por su pantalla: sus anuncios y un destello en cada pulsación. Esto también activa «Avisar si el sistema deshace la limpieza», que muestra el mosaico del paso 3.</string>
     <string name="ftv_rest_go">Activarlo y abrir los ajustes</string>

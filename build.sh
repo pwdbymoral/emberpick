@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 #
-# Homestead - build, sign and (optionally) install. No Gradle: aapt2/javac/d8/apksigner
+# Emberpick - build, sign and (optionally) install. No Gradle: aapt2/javac/d8/apksigner
 # only. Run from this directory.
 #
 #   ./build.sh                 build + sign
 #   ./build.sh install         also adb install -r to $ADB_TARGET (e.g. 192.168.1.20:5555)
 #
 # Signing key (not in this repository):
-#   export HOMESTEAD_KEYSTORE=/path/to/release.keystore
-#   export HOMESTEAD_KEYPASS=...
-# If HOMESTEAD_KEYPASS is unset, the password is read from KEY-INFO.txt in
-# $HOMESTEAD_KEYDIR (default ~/.homestead-keys).
+#   export EMBERPICK_KEYSTORE=/path/to/release.keystore
+#   export EMBERPICK_KEYPASS=...
+# If EMBERPICK_KEYPASS is unset, the password is read from KEY-INFO.txt in
+# $EMBERPICK_KEYDIR (default ~/.emberpick-keys).
 #
 # build.ps1 does the same from PowerShell. Keep the two in step: tools/test-builds.sh
 # checks that they make the same APK.
@@ -25,9 +25,9 @@ done
 SDK="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-${DEFAULT_SDK:-$HOME/Android/Sdk}}}"
 BT="${ANDROID_BUILD_TOOLS:-$SDK/build-tools/36.1.0}"
 ANDROID_JAR="${ANDROID_JAR:-$SDK/platforms/android-34/android.jar}"
-KEYDIR="${HOMESTEAD_KEYDIR:-$HOME/.homestead-keys}"
-KEYSTORE="${HOMESTEAD_KEYSTORE:-$KEYDIR/homestead-release.keystore}"
-KEYALIAS="${HOMESTEAD_KEYALIAS:-homestead}"
+KEYDIR="${EMBERPICK_KEYDIR:-$HOME/.emberpick-keys}"
+KEYSTORE="${EMBERPICK_KEYSTORE:-$KEYDIR/emberpick-release.keystore}"
+KEYALIAS="${EMBERPICK_KEYALIAS:-emberpick}"
 # The SDK ships .bat/.exe wrappers on Windows and plain scripts elsewhere.
 tool() { if [ -e "$1.bat" ]; then echo "$1.bat"; elif [ -e "$1.exe" ]; then echo "$1.exe"; else echo "$1"; fi; }
 ADB="${ADB:-$(tool "$SDK/platform-tools/adb")}"
@@ -37,11 +37,11 @@ MIN_SDK=22          # Fire OS 5 (Android 5.1). TYPE_ACCESSIBILITY_OVERLAY exists
 TARGET_SDK=28       # Fire OS 7 (Android 9). Not raised: 29+ adds stricter background-
                     # activity-start rules, and the Home redirect starts from the background.
 
-if [ -z "${HOMESTEAD_KEYPASS:-}" ]; then
+if [ -z "${EMBERPICK_KEYPASS:-}" ]; then
   if [ -f "$KEYDIR/KEY-INFO.txt" ]; then
-    HOMESTEAD_KEYPASS=$(grep -m1 '^Password:' "$KEYDIR/KEY-INFO.txt" | sed 's/^Password: *//' | awk '{print $1}')
+    EMBERPICK_KEYPASS=$(grep -m1 '^Password:' "$KEYDIR/KEY-INFO.txt" | sed 's/^Password: *//' | awk '{print $1}')
   else
-    echo "No signing key. Set HOMESTEAD_KEYPASS, or see the README (Building)." >&2
+    echo "No signing key. Set EMBERPICK_KEYPASS, or see the README (Building)." >&2
     exit 1
   fi
 fi
@@ -95,14 +95,14 @@ echo "==> zipalign"
 echo "==> sign"
 "$(tool "$BT/apksigner")" sign \
   --ks "$(win "$KEYSTORE")" --ks-key-alias "$KEYALIAS" \
-  --ks-pass "pass:$HOMESTEAD_KEYPASS" --key-pass "pass:$HOMESTEAD_KEYPASS" \
+  --ks-pass "pass:$EMBERPICK_KEYPASS" --key-pass "pass:$EMBERPICK_KEYPASS" \
   --min-sdk-version "$MIN_SDK" \
-  --out homestead.apk app-aligned.apk
-"$(tool "$BT/apksigner")" verify --min-sdk-version "$MIN_SDK" homestead.apk
+  --out emberpick.apk app-aligned.apk
+"$(tool "$BT/apksigner")" verify --min-sdk-version "$MIN_SDK" emberpick.apk
 
 VC=$(grep -o 'versionCode="[0-9]*"' AndroidManifest.xml | grep -o '[0-9]*')
 VN=$(grep -o 'versionName="[^"]*"' AndroidManifest.xml | cut -d'"' -f2)
-echo "==> homestead.apk  v$VN ($VC)  $(wc -c < homestead.apk | tr -d ' ') bytes, $(unzip -l homestead.apk 2>/dev/null | grep -c '\.dex\|\.png\|\.arsc' || echo '?') packaged entries"
+echo "==> emberpick.apk  v$VN ($VC)  $(wc -c < emberpick.apk | tr -d ' ') bytes, $(unzip -l emberpick.apk 2>/dev/null | grep -c '\.dex\|\.png\|\.arsc' || echo '?') packaged entries"
 
 if [ "${1:-}" = "install" ]; then
   if [ -z "$ADB_TARGET" ]; then
@@ -110,5 +110,5 @@ if [ "${1:-}" = "install" ]; then
     exit 1
   fi
   echo "==> install to $ADB_TARGET"
-  "$ADB" -s "$ADB_TARGET" install -r -d homestead.apk
+  "$ADB" -s "$ADB_TARGET" install -r -d emberpick.apk
 fi

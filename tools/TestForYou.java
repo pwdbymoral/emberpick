@@ -1,4 +1,4 @@
-package com.homestead.launcher;
+package app.emberpick.launcher;
 
 import java.util.Arrays;
 import java.util.List;
@@ -7,7 +7,7 @@ import java.util.Map;
 /**
  * Checks the taste scoring. After build.sh:
  * javac -cp classes:$ANDROID_JAR -d /tmp/t tools/TestForYou.java
- * java -ea -cp /tmp/t:classes:$ANDROID_JAR com.homestead.launcher.TestForYou
+ * java -ea -cp /tmp/t:classes:$ANDROID_JAR app.emberpick.launcher.TestForYou
  */
 public class TestForYou {
     public static void main(String[] x) {

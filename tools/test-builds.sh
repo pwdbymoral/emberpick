@@ -12,7 +12,7 @@
 #     on PATH; skipped if neither is found)
 #   - a folder with a space in its path
 #   - started from another folder
-#   - the password read from KEY-INFO.txt instead of HOMESTEAD_KEYPASS
+#   - the password read from KEY-INFO.txt instead of EMBERPICK_KEYPASS
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -31,14 +31,14 @@ trap 'rm -rf "$WORK"' EXIT
 w() { cygpath -m "$1"; }
 
 # Keep the caller's real key settings out of every case.
-unset HOMESTEAD_KEYSTORE HOMESTEAD_KEYPASS HOMESTEAD_KEYDIR HOMESTEAD_KEYALIAS
+unset EMBERPICK_KEYSTORE EMBERPICK_KEYPASS EMBERPICK_KEYDIR EMBERPICK_KEYALIAS
 PASS=test-only-password
 mkdir -p "$WORK/keys"
-"$KEYTOOL" -genkeypair -keystore "$(w "$WORK/keys/homestead-release.keystore")" \
-  -alias homestead -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Homestead test" \
+"$KEYTOOL" -genkeypair -keystore "$(w "$WORK/keys/emberpick-release.keystore")" \
+  -alias emberpick -keyalg RSA -keysize 2048 -validity 1 -dname "CN=Emberpick test" \
   -storepass "$PASS" -keypass "$PASS" -noprompt >/dev/null 2>&1
 echo "Password: $PASS" > "$WORK/keys/KEY-INFO.txt"
-KEYSTORE=$(w "$WORK/keys/homestead-release.keystore")
+KEYSTORE=$(w "$WORK/keys/emberpick-release.keystore")
 
 copy_tree() {
   mkdir -p "$1"
@@ -57,15 +57,15 @@ N=0
 # run "<name>" <tree> <keymode: env|keyinfo> <from: tree|elsewhere> <command> -- one build
 run() {
   local name=$1 tree=$2 keymode=$3 from=$4 cmd=$5 log="$WORK/log.txt" hash
-  rm -f "$tree/homestead.apk"
+  rm -f "$tree/emberpick.apk"
   if ( if [ "$keymode" = env ]; then
-         export HOMESTEAD_KEYSTORE="$KEYSTORE" HOMESTEAD_KEYPASS="$PASS"
+         export EMBERPICK_KEYSTORE="$KEYSTORE" EMBERPICK_KEYPASS="$PASS"
        else
-         export HOMESTEAD_KEYDIR="$(w "$WORK/keys")"
+         export EMBERPICK_KEYDIR="$(w "$WORK/keys")"
        fi
        if [ "$from" = elsewhere ]; then cd "$WORK/keys"; else cd "$tree"; fi
-       "$cmd" "$tree" ) >"$log" 2>&1 && [ -f "$tree/homestead.apk" ]; then
-    hash=$(sha256sum "$tree/homestead.apk" | cut -c1-16)
+       "$cmd" "$tree" ) >"$log" 2>&1 && [ -f "$tree/emberpick.apk" ]; then
+    hash=$(sha256sum "$tree/emberpick.apk" | cut -c1-16)
     [ -n "$REF" ] || REF=$hash
     if [ "$hash" = "$REF" ]; then
       echo "PASS  $hash  $name"

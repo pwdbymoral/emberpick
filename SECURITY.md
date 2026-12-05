@@ -11,11 +11,11 @@ are.
 | Accessibility service | The only way to learn the Home button was pressed | `canRetrieveWindowContent="false"`, no key filtering, no package filter. It receives *which app came to the foreground* and nothing else. |
 | `INTERNET` | The on-device ADB client, update check and optional Bing wallpaper | Three uses, all listed under *What goes over the network* below. Nothing is uploaded and there are no analytics. |
 | `WRITE_SECURE_SETTINGS` | Optional. TV Health applies animation-scale and ad-tracking settings | Declared but not held unless you grant it with `pm grant` (or the on-device tunnel grants it). Without it those pages are read-only and show the command instead. |
-| `READ_LOGS` | Optional. Lets Homestead cover Amazon's home screen before it appears, and makes Home work while Amazon's home screen is showing | Declared but not held unless you grant it with `pm grant` (setup does this over the tunnel). See *The system log* below. |
+| `READ_LOGS` | Optional. Lets Emberpick cover Amazon's home screen before it appears, and makes Home work while Amazon's home screen is showing | Declared but not held unless you grant it with `pm grant` (setup does this over the tunnel). See *The system log* below. |
 | `SYSTEM_ALERT_WINDOW` | Fallback only | The overlay normally uses `TYPE_ACCESSIBILITY_OVERLAY`, which needs no permission. Declared for devices that refuse that window type. |
 | `PACKAGE_USAGE_STATS` | Optional, unused in practice | Ordering is tracked internally; this is only read if the appop happens to be granted, to pick up launches predating install. |
 | `RECEIVE_BOOT_COMPLETED` | Open the launcher at boot | |
-| `READ_/WRITE_EXTERNAL_STORAGE` | Optional (this fork). Settings backup | Declared but not held unless you grant it with `pm grant`. Writes `/sdcard/Homestead/settings-backup.json` with the preferences only (never the ADB key), and reads it back on a fresh install. The preferences include the ratings and lists of the Discover profiles; the file is readable by any app that holds storage access. |
+| `READ_/WRITE_EXTERNAL_STORAGE` | Optional. Settings backup | Declared but not held unless you grant it with `pm grant`. Writes `/sdcard/Emberpick/settings-backup.json` with the preferences only (never the ADB key), and reads it back on a fresh install. The preferences include the ratings and lists of the Discover profiles; the file is readable by any app that holds storage access. |
 | `REQUEST_INSTALL_PACKAGES` | Update fallback only | Lets the app hand a downloaded update to the system installer when the tunnel is not set up. The system installer still shows its own confirmation. |
 
 ## What goes over the network
@@ -24,7 +24,7 @@ The app has these network behaviours, and no others:
 
 - **Update check.** At most once a day, when the home screen opens or comes back, and
   whenever you press *Check for updates* in Settings, one unauthenticated HTTPS GET to
-  `https://api.github.com/repos/Sarg338/Homestead/releases/latest`. It carries no token, no
+  `https://api.github.com/repos/pwdbymoral/emberpick/releases/latest`. It carries no token, no
   device identifier and nothing about your TV beyond what any HTTPS request carries. The
   APK itself is downloaded only when you choose *Install now*, into the app's private storage;
   the download stops if it grows past the size the release declared, and the file is refused
@@ -34,7 +34,7 @@ The app has these network behaviours, and no others:
   its own private subnet. Updates and re-apply after reboot do not start it while another
   VPN is running, so they never interrupt one you use.
 - **Optional Bing wallpaper.** Only after you choose *Bing image of the day* in Background,
-  Homestead makes unauthenticated HTTPS requests to `www.bing.com` when the home screen
+  Emberpick makes unauthenticated HTTPS requests to `www.bing.com` when the home screen
   opens: one for the day's entry and, when that names an image it does not have yet, one for
   the image. The request for the entry names a region, such as `en-US`: the TV's language
   and country, or the region you pick under *Bing region*. It then waits until Bing's next
@@ -44,16 +44,16 @@ The app has these network behaviours, and no others:
   then replaces a separate app-private cache. A failed response keeps the previous cache.
   Apart from that region code, no photo, identifier or other TV information is uploaded.
 
-- **Film and series information (this fork's Discover, Explore and picks).** Only the
+- **Film and series information (Discover, Explore and picks).** Only the
   Discover, Explore and home-screen picks features talk to these services, and the home screen's
   own requests can be turned off under *Discover > Picks on the home screen*:
   - `v3-cinemeta.strem.io` and `images.metahub.space`: search text, an IMDb id or a genre name
     (the genres asked for are, indirectly, the ones a profile likes most), and picture downloads.
   - `apis.justwatch.com` (unofficial) and `api.themoviedb.org` (only with a key you save in
-    `/sdcard/Homestead/tmdb-key.txt`): a title's name and IMDb id, to learn where it is shown and
+    `/sdcard/Emberpick/tmdb-key.txt`): a title's name and IMDb id, to learn where it is shown and
     its Portuguese text. For the picks, `api.themoviedb.org` is also asked for the titles similar
     to those a profile rated: it sees which titles are asked about, not the ratings. Nothing about the TV or the person is sent beyond what any HTTPS request
-    carries (the address and the client name "Homestead").
+    carries (the address and the client name "Emberpick").
   Which picks had the focus, and on how many days, is kept on the TV for three weeks, outside the settings backup.
   Your ratings, lists and searches stay on the TV, except that they are part of the settings
   backup below.
@@ -80,7 +80,7 @@ Amazon's home screen is already in front leaves no other trace at all. So with `
 granted, a small background process (`:homekey`) reads the log to catch it.
 
 Be clear about what that permission is: `READ_LOGS` lets an app read the TV's whole system
-log, which can include details from other apps. Homestead asks `logcat` for only the
+log, which can include details from other apps. Emberpick asks `logcat` for only the
 `ActivityManager` lines in the `system` buffer, acts only on a HOME intent started by the
 system itself or by the app in front (some Amazon apps, such as Luna, pass Home on that
 way), and does not keep, store or send any of it. Any app can write a line that looks like
@@ -88,7 +88,7 @@ one of these, so the text alone is not trusted: the system stamps every log entr
 identity of the process that wrote it, and only entries written by the system's own process
 count. Nothing is read when the permission is not granted. To take it away:
 
-    adb shell pm revoke com.homestead.launcher android.permission.READ_LOGS
+    adb shell pm revoke app.emberpick.launcher android.permission.READ_LOGS
 
 After the TV next restarts, Amazon's home screen shows for a moment on each Home press
 again and Home does nothing on Amazon's home screen; everything else keeps working.
@@ -127,25 +127,25 @@ disabling it crash-loops Amazon's launcher.
 
 ## The background photo endpoint
 
-`BackgroundProvider` (authority `com.homestead.launcher.background`) is the one component
+`BackgroundProvider` (authority `app.emberpick.launcher.background`) is the one component
 other processes can reach besides the launcher activity, the accessibility service and the
-boot receiver. It exists so `adb shell content write` can hand Homestead a background photo
+boot receiver. It exists so `adb shell content write` can hand Emberpick a background photo
 on Fire OS 8, where adb may not write into the app's folder. It is exported because the
 shell runs as its own user, and it limits itself instead:
 
 - Every call is refused unless it comes from adb's shell user (uid 2000) or root. Any app,
-  including Homestead's own uid, gets a `SecurityException`; this was checked on the test
+  including Emberpick's own uid, gets a `SecurityException`; this was checked on the test
   TV.
 - It is write-only. Opening it for reading, querying it, or asking for any path other than
   `/photo` fails, so nothing can be read back through it.
 - A transfer goes to a temporary file and replaces the photo only if it arrives within
   25 MB and decodes as an image; anything else is discarded.
-- The photo is kept in the app's private storage, which only Homestead can read. Up to 1.7.1
+- The photo is kept in the app's private storage, which only Emberpick can read. Up to 1.7.1
   a photo was also read from the app's folder on shared storage, which any app holding the
   storage permission can write to; that folder is no longer read. A photo already in it is
   copied into private storage once, the first time 1.7.2 starts.
 
-**Choose a photo on this TV** uses the same endpoint from inside the app. Homestead holds no
+**Choose a photo on this TV** uses the same endpoint from inside the app. Emberpick holds no
 storage permission, so it runs two commands through its on-device tunnel: `ls` of
 `/sdcard/Download`, and `content write` of the chosen file into the endpoint. A file name is
 used only if it consists of letters, numbers, spaces, dots, dashes, underscores, brackets and
@@ -161,7 +161,7 @@ SHA-256 fingerprint is:
     624fe3f5ac83ccdef5ce518073cbe46217de6f5ab2eb7e282983e149f0a6663e
 
 Before the first install, check a downloaded APK with `apksigner verify --print-certs
-homestead.apk` (apksigner ships with the Android build-tools) and compare the "Signer #1
+emberpick.apk` (apksigner ships with the Android build-tools) and compare the "Signer #1
 certificate SHA-256 digest" line with the value above. After that first install, Android
 itself refuses any update signed with a different key, and the in-app updater checks the
 same thing before it hands a download to the installer, so a release signed with any other

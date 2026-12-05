@@ -1,5 +1,5 @@
 #
-# Homestead - build, sign and (optionally) install, for Windows PowerShell 5.1 or later.
+# Emberpick - build, sign and (optionally) install, for Windows PowerShell 5.1 or later.
 # The same steps as build.sh (aapt2/javac/d8/apksigner, no Gradle), without Git Bash.
 # Keep the two in step: tools/test-builds.sh checks that they make the same APK.
 #
@@ -9,8 +9,8 @@
 # Tools are found like build.sh does: ANDROID_SDK_ROOT / ANDROID_HOME, else the usual SDK
 # folder; ANDROID_BUILD_TOOLS and ANDROID_JAR override the defaults; JAVA_HOME, else the
 # java on PATH.
-# Signing key (not in this repository): HOMESTEAD_KEYSTORE / HOMESTEAD_KEYPASS, or
-# KEY-INFO.txt in $env:HOMESTEAD_KEYDIR (default ~\.homestead-keys).
+# Signing key (not in this repository): EMBERPICK_KEYSTORE / EMBERPICK_KEYPASS, or
+# KEY-INFO.txt in $env:EMBERPICK_KEYDIR (default ~\.emberpick-keys).
 param([string]$Action = '')
 
 $ErrorActionPreference = 'Stop'
@@ -21,9 +21,9 @@ function Or($a, $b) { if ($a) { $a } else { $b } }
 $SDK = Or (Or $env:ANDROID_SDK_ROOT $env:ANDROID_HOME) "$env:LOCALAPPDATA\Android\Sdk"
 $BT = Or $env:ANDROID_BUILD_TOOLS "$SDK\build-tools\36.1.0"
 $ANDROID_JAR = Or $env:ANDROID_JAR "$SDK\platforms\android-34\android.jar"
-$KEYDIR = Or $env:HOMESTEAD_KEYDIR "$env:USERPROFILE\.homestead-keys"
-$KEYSTORE = Or $env:HOMESTEAD_KEYSTORE "$KEYDIR\homestead-release.keystore"
-$KEYALIAS = Or $env:HOMESTEAD_KEYALIAS 'homestead'
+$KEYDIR = Or $env:EMBERPICK_KEYDIR "$env:USERPROFILE\.emberpick-keys"
+$KEYSTORE = Or $env:EMBERPICK_KEYSTORE "$KEYDIR\emberpick-release.keystore"
+$KEYALIAS = Or $env:EMBERPICK_KEYALIAS 'emberpick'
 $ADB = Or $env:ADB "$SDK\platform-tools\adb.exe"
 $ADB_TARGET = $env:ADB_TARGET
 
@@ -42,10 +42,10 @@ function Run([string]$exe, [string[]]$argv) {
     if ($LASTEXITCODE -ne 0) { throw "$([IO.Path]::GetFileName($exe)) failed ($LASTEXITCODE)" }
 }
 
-$KEYPASS = $env:HOMESTEAD_KEYPASS
+$KEYPASS = $env:EMBERPICK_KEYPASS
 if (-not $KEYPASS) {
     $info = "$KEYDIR\KEY-INFO.txt"
-    if (-not (Test-Path $info)) { throw "No signing key. Set HOMESTEAD_KEYPASS, or see the README (Building)." }
+    if (-not (Test-Path $info)) { throw "No signing key. Set EMBERPICK_KEYPASS, or see the README (Building)." }
     $line = Get-Content $info | Where-Object { $_ -match '^Password:' } | Select-Object -First 1
     $KEYPASS = ($line -replace '^Password:\s*', '').Trim().Split(' ')[0]
 }
@@ -95,16 +95,16 @@ Run "$BT\zipalign.exe" @('-f', '-p', '4', 'app-with-dex.apk', 'app-aligned.apk')
 Write-Host '==> sign'
 Run "$BT\apksigner.bat" @('sign', '--ks', $KEYSTORE, '--ks-key-alias', $KEYALIAS,
     '--ks-pass', "pass:$KEYPASS", '--key-pass', "pass:$KEYPASS",
-    '--min-sdk-version', "$MIN_SDK", '--out', 'homestead.apk', 'app-aligned.apk')
-Run "$BT\apksigner.bat" @('verify', '--min-sdk-version', "$MIN_SDK", 'homestead.apk')
+    '--min-sdk-version', "$MIN_SDK", '--out', 'emberpick.apk', 'app-aligned.apk')
+Run "$BT\apksigner.bat" @('verify', '--min-sdk-version', "$MIN_SDK", 'emberpick.apk')
 
 $manifest = Get-Content -Raw AndroidManifest.xml
 $vc = [regex]::Match($manifest, 'versionCode="(\d+)"').Groups[1].Value
 $vn = [regex]::Match($manifest, 'versionName="([^"]*)"').Groups[1].Value
-Write-Host "==> homestead.apk  v$vn ($vc)  $((Get-Item homestead.apk).Length) bytes"
+Write-Host "==> emberpick.apk  v$vn ($vc)  $((Get-Item emberpick.apk).Length) bytes"
 
 if ($Action -eq 'install') {
     if (-not $ADB_TARGET) { throw 'Set $env:ADB_TARGET = "<tv-ip>:5555" for install.' }
     Write-Host "==> install to $ADB_TARGET"
-    Run $ADB @('-s', $ADB_TARGET, 'install', '-r', '-d', 'homestead.apk')
+    Run $ADB @('-s', $ADB_TARGET, 'install', '-r', '-d', 'emberpick.apk')
 }

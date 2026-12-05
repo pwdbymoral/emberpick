@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="app_name">Homestead</string>
-  <string name="service_desc">Redirects the Home button to Homestead instead of Amazon\'s launcher.</string>
+  <string name="app_name">Emberpick</string>
+  <string name="service_desc">Redirects the Home button to Emberpick instead of Amazon\'s launcher.</string>
   <!-- Home screen. Translations live in values-<lang>; Android picks the TV's language. -->
   <string name="home_livetv">Live TV</string>
   <string name="home_livetv_hint">Press OK to watch</string>
@@ -80,7 +80,7 @@
   <string name="set_bg">Background</string>
   <string name="set_bg_help">The colour or photo behind the home screen.</string>
   <string name="set_lang">Language</string>
-  <string name="set_lang_help">The language of Homestead\'s own screens. \"TV language\" follows the TV\'s settings.</string>
+  <string name="set_lang_help">The language of Emberpick\'s own screens. \"TV language\" follows the TV\'s settings.</string>
   <string name="set_simple">Simple mode</string>
   <string name="set_simple_note">For a TV set up for someone else: the Settings and TV Health tiles are hidden (press MENU five times on the home screen to open Settings), MENU and long-press no longer hide tiles, and there are no update pop-ups; check for updates below. It does not change Debloat.</string>
   <string name="set_system">System</string>
@@ -138,7 +138,7 @@
   <string name="setup_sub">What this launcher needs, and how to switch it on</string>
   <string name="setup_status">Status</string>
   <string name="setup_svc">Home-button redirect</string>
-  <string name="setup_svc_help">Fire OS does not list Homestead under Settings, Accessibility, so the redirect is switched on over the TV\'s debugging connection: from this TV with \"Finish setup automatically\" below, or from a computer with \"Commands for a computer\".\n\nWithout it, Homestead still works as an app you open yourself; only the Home button needs it.\n\nIf the Home button ever goes back to Amazon\'s home screen, for example after an update, run \"Finish setup automatically\" again.</string>
+  <string name="setup_svc_help">Fire OS does not list Emberpick under Settings, Accessibility, so the redirect is switched on over the TV\'s debugging connection: from this TV with \"Finish setup automatically\" below, or from a computer with \"Commands for a computer\".\n\nWithout it, Emberpick still works as an app you open yourself; only the Home button needs it.\n\nIf the Home button ever goes back to Amazon\'s home screen, for example after an update, run \"Finish setup automatically\" again.</string>
   <string name="setup_ovl">Instant home screen</string>
   <string name="setup_use">App ordering</string>
   <string name="setup_adb">Configure this TV</string>
@@ -172,7 +172,7 @@
   <string name="setup_needs_computer">needs a computer</string>
   <string name="setup_press_again">press again to turn it off</string>
   <string name="setup_could_not">could not - try again</string>
-  <string name="setup_svc_help_fo6">Fire OS 6 does not let Homestead redirect the Home button, so Homestead watches for the Home press instead and opens itself. Fire OS holds back other apps for a few seconds after Home. With the overlay permission Homestead shows its grid at once and covers that wait; without it, Amazon\'s home screen shows first.\n\nThis needs the READ_LOGS permission, and the overlay the SYSTEM_ALERT_WINDOW permission, both given from a computer with \"Commands for a computer\". If you turned the Home button off, select this row to turn it back on; no computer is needed.</string>
+  <string name="setup_svc_help_fo6">Fire OS 6 does not let Emberpick redirect the Home button, so Emberpick watches for the Home press instead and opens itself. Fire OS holds back other apps for a few seconds after Home. With the overlay permission Emberpick shows its grid at once and covers that wait; without it, Amazon\'s home screen shows first.\n\nThis needs the READ_LOGS permission, and the overlay the SYSTEM_ALERT_WINDOW permission, both given from a computer with \"Commands for a computer\". If you turned the Home button off, select this row to turn it back on; no computer is needed.</string>
   <string name="setup_turn_off_help_fo6">Turning it off sends Home back to Amazon\'s home screen straight away. To turn it back on, select \"Home-button redirect\" at the top of Setup; no computer is needed. Press twice to confirm.</string>
   <string name="setup_on_fo6">on (Fire OS 6)</string>
   <string name="setup_off_select">off - select to turn on</string>
@@ -222,17 +222,17 @@
   <string name="onb_pill_linked">Already connected</string>
   <string name="onb_continue">Continue</string>
   <string name="onb_dbg_title">Turn on ADB debugging</string>
-  <string name="onb_dbg_body">Homestead sets itself up through the TV\'s own debugging service, so no computer is needed. That service is a Fire OS setting, and it has to be on first.</string>
+  <string name="onb_dbg_body">Emberpick sets itself up through the TV\'s own debugging service, so no computer is needed. That service is a Fire OS setting, and it has to be on first.</string>
   <string name="onb_dbg_step1">Press Open My Fire TV, then choose Developer options</string>
   <string name="onb_dbg_step2">Switch ADB debugging on, then press Back until you are here again</string>
   <string name="onb_dbg_note">No Developer options? In My Fire TV, open About and press Select on the TV\'s name seven times.</string>
   <string name="onb_dbg_on">ADB debugging is on</string>
   <string name="onb_dbg_off">ADB debugging is off</string>
   <string name="onb_home_title">Turn on the home screen</string>
-  <string name="onb_home_body">Fire OS doesn\'t list Homestead in its Accessibility menu, so the app switches it on itself, through the TV\'s own debugging service. No computer needed.</string>
+  <string name="onb_home_body">Fire OS doesn\'t list Emberpick in its Accessibility menu, so the app switches it on itself, through the TV\'s own debugging service. No computer needed.</string>
   <string name="onb_home_step1">Press Set it up. Two prompts follow; in each one, press Down to reach OK</string>
   <string name="onb_home_step2">Approve the VPN notice, then the TV\'s key prompt with \"Always allow\" ticked</string>
-  <string name="onb_home_note">Android\'s VPN notice says the app could monitor network traffic. Homestead\'s connection carries only the TV\'s own debugging service, and nothing leaves the TV. To do this later, press Continue; Homestead still opens from Amazon\'s app row.</string>
+  <string name="onb_home_note">Android\'s VPN notice says the app could monitor network traffic. Emberpick\'s connection carries only the TV\'s own debugging service, and nothing leaves the TV. To do this later, press Continue; Emberpick still opens from Amazon\'s app row.</string>
   <string name="onb_open_mft">Open My Fire TV</string>
   <string name="onb_set_up">Set it up</string>
   <string name="onb_adb_title">Let the app clean up your TV</string>
@@ -240,7 +240,7 @@
   <string name="onb_adb_step">Press Set it up and approve the two prompts. Tick \"Always allow\" on the second</string>
   <string name="onb_adb_step2">Then, if you like, switch off Debloat\'s safe list. Nothing is uninstalled</string>
   <string name="onb_clean_now">Switch off the safe list</string>
-  <string name="onb_adb_note">Android\'s VPN notice says the app could monitor network traffic; Homestead\'s only carries the TV\'s own debugging connection. It only runs while cleaning up, then switches itself off.</string>
+  <string name="onb_adb_note">Android\'s VPN notice says the app could monitor network traffic; Emberpick\'s only carries the TV\'s own debugging connection. It only runs while cleaning up, then switches itself off.</string>
   <string name="onb_simple_1">Settings and TV Health are hidden. Press Menu five times for Settings.</string>
   <string name="onb_simple_2">Menu and holding Select no longer hide tiles.</string>
   <string name="onb_simple_3">No update pop-ups. Check for updates from Settings instead.</string>
@@ -372,7 +372,7 @@
   <string name="db_alexa_why">Switching these off removes Alexa: no voice search, no voice timers, and the microphone button on the remote stops doing anything. Everything else keeps working.</string>
   <string name="db_caution_why">Marked caution: switching it off changes how the TV behaves.</string>
   <string name="db_risky">Risky</string>
-  <string name="db_risky_why">Marked risky: it is never switched off by the one-press buttons or by Simple mode, and it is offered only on a TV that would then send Home straight to Homestead (not Fire OS 7, where Amazon\'s Home Starter takes Home). Switching it off takes two presses. To switch it back on, use this row, \"Undo everything this app switched off\", or from a computer: adb shell pm enable --user 0 %1$s\n\nSwitch it back on before you uninstall Homestead, or the TV is left with no home screen until a computer switches it on.</string>
+  <string name="db_risky_why">Marked risky: it is never switched off by the one-press buttons or by Simple mode, and it is offered only on a TV that would then send Home straight to Emberpick (not Fire OS 7, where Amazon\'s Home Starter takes Home). Switching it off takes two presses. To switch it back on, use this row, \"Undo everything this app switched off\", or from a computer: adb shell pm enable --user 0 %1$s\n\nSwitch it back on before you uninstall Emberpick, or the TV is left with no home screen until a computer switches it on.</string>
   <string name="db_press_again">press again to switch off</string>
   <string name="db_could_not_connect">could not connect - try again</string>
   <string name="db_protects">Fire OS protects %1$s</string>
@@ -403,7 +403,7 @@
   <string name="db_r_home_other">another home app is installed</string>
   <string name="db_r_home_shared">Home shared with %1$s</string>
   <string name="db_launcher_t">Amazon\'s launcher</string>
-  <string name="db_launcher_n">Home opens Homestead directly, with no overlay and no flash of Amazon\'s screen. Anything that lived only on Amazon\'s home screen, such as its Inputs screen, stops working until you switch this back on. A firmware update can switch it back on by itself.</string>
+  <string name="db_launcher_n">Home opens Emberpick directly, with no overlay and no flash of Amazon\'s screen. Anything that lived only on Amazon\'s home screen, such as its Inputs screen, stops working until you switch this back on. A firmware update can switch it back on by itself.</string>
 
   <!-- Commands for a computer -->
   <string name="cmd_sub">Only the steps this TV will not let the app do itself</string>
@@ -418,9 +418,9 @@
   <string name="cmd_wss">Settings-tier tuning</string>
   <string name="cmd_wss_note">One command makes every row on the TV Health page changeable from the remote, permanently:</string>
   <string name="cmd_logs">Catch Home presses early</string>
-  <string name="cmd_logs_note">Without this, Amazon\'s home screen shows for a moment on each Home press, and Home does nothing while Amazon\'s home screen is already showing. Homestead uses it only to spot the Home press in the system log:</string>
-  <string name="cmd_overlay">Show Homestead at once (Fire OS 6)</string>
-  <string name="cmd_overlay_note">Fire OS holds back other apps for about 5 seconds after Home, so without this Amazon\'s home screen shows first. With it, Homestead draws its grid over Amazon\'s home straight away and switches to the app itself when the hold ends:</string>
+  <string name="cmd_logs_note">Without this, Amazon\'s home screen shows for a moment on each Home press, and Home does nothing while Amazon\'s home screen is already showing. Emberpick uses it only to spot the Home press in the system log:</string>
+  <string name="cmd_overlay">Show Emberpick at once (Fire OS 6)</string>
+  <string name="cmd_overlay_note">Fire OS holds back other apps for about 5 seconds after Home, so without this Amazon\'s home screen shows first. With it, Emberpick draws its grid over Amazon\'s home straight away and switches to the app itself when the hold ends:</string>
   <string name="cmd_ads">Advertising &amp; telemetry</string>
   <string name="cmd_running">Still running</string>
   <string name="cmd_none">none</string>
@@ -441,11 +441,11 @@
   <string name="upd_downloading_pct">downloading %1$d%%</string>
   <string name="upd_in_installer">in the installer</string>
   <string name="upd_needs_permission">needs permission</string>
-  <string name="upd_not_allowed">Fire OS has to allow Homestead to install apps first. In the TV\'s own Settings, open Device &amp; Software (My Fire TV on some models), then Developer options, then Install unknown apps, and switch Homestead on. Come back here and select Install now again. With the on-device tunnel set up, updates install without this.</string>
+  <string name="upd_not_allowed">Fire OS has to allow Emberpick to install apps first. In the TV\'s own Settings, open Device &amp; Software (My Fire TV on some models), then Developer options, then Install unknown apps, and switch Emberpick on. Come back here and select Install now again. With the on-device tunnel set up, updates install without this.</string>
   <string name="upd_failed_short">failed</string>
   <string name="upd_later">Later</string>
   <string name="upd_skip">Skip this version</string>
-  <string name="upd_help">Updates install through the on-device tunnel with no prompts when it is set up. Without it, the system installer opens to confirm. Homestead only installs an update signed with the same key as the copy you have now.</string>
+  <string name="upd_help">Updates install through the on-device tunnel with no prompts when it is set up. Without it, the system installer opens to confirm. Emberpick only installs an update signed with the same key as the copy you have now.</string>
   <string name="upd_whats_new">What\'s new</string>
   <string name="upd_checking">checking…</string>
   <string name="upd_available">v%1$s available</string>
@@ -456,7 +456,7 @@
   <string name="upd_verifying">Verifying</string>
   <string name="upd_bad_signature">Update refused: its signature does not match this app.</string>
   <string name="upd_installing_tunnel">Installing through the tunnel</string>
-  <string name="upd_installed">Installed. Homestead will restart on the new version.</string>
+  <string name="upd_installed">Installed. Emberpick will restart on the new version.</string>
   <string name="upd_install_failed">Install failed: %1$s</string>
   <string name="upd_no_installer">Could not open the installer.</string>
   <string name="upd_tunnel_hint">Set up the on-device tunnel for a one-tap install.</string>
@@ -474,7 +474,7 @@
 
   <!-- Photo picker -->
   <string name="photo_sub">Pictures in the TV\'s Download folder</string>
-  <string name="photo_note">Save a picture on the TV first: the Downloader app and the Silk browser both put files in Download. Homestead looks there through its on-device tunnel, so it needs no storage permission.</string>
+  <string name="photo_note">Save a picture on the TV first: the Downloader app and the Silk browser both put files in Download. Emberpick looks there through its on-device tunnel, so it needs no storage permission.</string>
   <string name="photo_needs_tunnel">needs the tunnel</string>
   <string name="photo_no_tunnel_note">This uses the on-device tunnel, which is not set up on this TV. Set it up in Setup, or send a photo from a computer (Settings, Background has the commands).</string>
   <string name="photo_looking">looking...</string>
@@ -492,7 +492,7 @@
   <string name="photo_sending">sending...</string>
   <string name="photo_set">set as the background</string>
   <string name="photo_in_use">in use</string>
-  <string name="photo_bad">not a picture Homestead can use</string>
+  <string name="photo_bad">not a picture Emberpick can use</string>
   <string name="photo_not_used">not used</string>
   <string name="photo_no_answer">no answer - try again</string>
 
@@ -510,7 +510,7 @@
   <string name="bg_landscapes_help">Makes this landscape the background. A photo you sent is kept; choose \"Photo\" to go back to it. The dimming above applies here too.</string>
   <string name="bg_daily">Daily online wallpaper</string>
   <string name="bg_bing">Bing image of the day</string>
-  <string name="bg_bing_help">Shows Bing\'s picture of the day. Homestead looks for a new one when it opens, over HTTPS, and keeps the last one for when the TV is offline. Your own photo is not touched.</string>
+  <string name="bg_bing_help">Shows Bing\'s picture of the day. Emberpick looks for a new one when it opens, over HTTPS, and keeps the last one for when the TV is offline. Your own photo is not touched.</string>
   <string name="bg_bing_loading">downloading…</string>
   <string name="bg_bing_failed">download failed</string>
   <string name="bg_bing_market">Bing region</string>
@@ -666,7 +666,7 @@
   <string name="db_channels_t">Fire TV Channels</string>
   <string name="db_channels_n">The free ad-supported channels row and the Live input.</string>
   <string name="db_livetab_t">Live tab and guide</string>
-  <string name="db_livetab_n">The Live tab, the channel guide and the Live TV player. Switching it off removes all three, and Homestead\'s Live TV tile with them. On some TVs the HDMI inputs need it too: without it they show a black screen.</string>
+  <string name="db_livetab_n">The Live tab, the channel guide and the Live TV player. Switching it off removes all three, and Emberpick\'s Live TV tile with them. On some TVs the HDMI inputs need it too: without it they show a black screen.</string>
   <string name="db_matter_t">Matter smart-home hub</string>
   <string name="db_matter_n">Lets the TV act as a Matter smart-home controller.</string>
   <string name="db_ffsprov_t">Frustration-Free Setup provisioning</string>
@@ -689,14 +689,14 @@
   <string name="ftv_choose_help">Which screens go in the row.</string>
   <string name="ftv_choose_header">In the shortcuts row</string>
   <string name="ftv_choose_off">The row is off. Turn it on with \"Shortcuts row\" on the previous page.</string>
-  <string name="ftv_launcher_on_help">Switch it off in Debloat to make Home open Homestead directly.</string>
+  <string name="ftv_launcher_on_help">Switch it off in Debloat to make Home open Emberpick directly.</string>
   <string name="ftv_launcher_off_help">What changes while it is off, and how to get the screens that need it.</string>
   <string name="ftv_watch">Warn if the system undoes Debloat</string>
   <string name="ftv_watch_help">If an update switches back on something Debloat turned off, the home screen shows it for 10 seconds, and OK switches it off again.</string>
   <string name="ftv_rest_what">What will happen</string>
   <string name="ftv_rest_1">1. Amazon\'s launcher is switched back on, over the ADB link.</string>
   <string name="ftv_rest_2">2. Amazon\'s settings menu opens. Change what you need.</string>
-  <string name="ftv_rest_3">3. Press Home when you are done. Homestead covers Amazon\'s home again, with a tile on top saying the launcher was switched back on. Press OK on it to switch the launcher off again.</string>
+  <string name="ftv_rest_3">3. Press Home when you are done. Emberpick covers Amazon\'s home again, with a tile on top saying the launcher was switched back on. Press OK on it to switch the launcher off again.</string>
   <string name="ftv_rest_cost">What it costs if you leave it on</string>
   <string name="ftv_rest_cost_note">With Amazon\'s launcher on, Home goes through Amazon\'s home screen again: its ads and a flash of it on every press. This also turns on \"Warn if the system undoes Debloat\", which is what shows the tile in step 3.</string>
   <string name="ftv_rest_go">Switch it on and open the settings</string>
@@ -853,7 +853,7 @@
   <string name="home_sec_dock">Your apps</string>
   <string name="home_sec_more">More apps</string>
   <string name="bar_system">Fire TV</string>
-  <string name="bar_app">Homestead</string>
+  <string name="bar_app">Emberpick</string>
   <string name="dc_explore">Explore</string>
   <string name="dc_more_tile">See more</string>
   <string name="dc_x_kind">Kind</string>
@@ -877,7 +877,7 @@
   <string name="dc_open_search">Opening %1$s: search for \"%2$s\".</string>
   <string name="dc_sources">Data sources</string>
   <string name="dc_tmdb_on">TMDB: on. It gives the Portuguese titles and synopses and stands in if JustWatch fails.</string>
-  <string name="dc_tmdb_off">TMDB: off. To turn it on, save a free TMDB key in /sdcard/Homestead/tmdb-key.txt.</string>
+  <string name="dc_tmdb_off">TMDB: off. To turn it on, save a free TMDB key in /sdcard/Emberpick/tmdb-key.txt.</string>
   <string name="dc_credits">Catalogue by Cinemeta (Stremio) and where to watch by JustWatch. This product uses the TMDB API but is not endorsed or certified by TMDB.</string>
   <string name="dc_later">Watch later</string>
   <string name="dc_seen">Watched</string>

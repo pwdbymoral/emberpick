@@ -1,4 +1,4 @@
-package com.homestead.launcher;
+package app.emberpick.launcher;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -12,7 +12,7 @@ import java.util.*;
  * it mirror ForYou.start and order, so keep them in step. The daily shuffle and the picks from
  * outside the taste are left out. The data comes from tools/replay_fetch.py. After build.sh:
  * javac -cp classes:$ANDROID_JAR -d /tmp/t tools/ReplayForYou.java
- * java -cp /tmp/t:classes:$ANDROID_JAR com.homestead.launcher.ReplayForYou data-dir
+ * java -cp /tmp/t:classes:$ANDROID_JAR app.emberpick.launcher.ReplayForYou data-dir
  */
 public class ReplayForYou {
 

@@ -1,0 +1,30 @@
+Emberpick
+Copyright (C) 2026 Emberpick contributors and Homestead contributors
+
+Emberpick is free software under the GNU General Public License, version 3 or (at
+your option) any later version. See LICENSE.
+
+Origin
+------
+Emberpick is a modified version of Homestead (https://github.com/Sarg338/Homestead),
+Copyright (C) 2026 Homestead contributors, also GPL-3.0-or-later. The copyright
+notices in the source files are kept as they were. The full history of the original,
+with its authors, is in this repository's git log.
+
+Modifications (GPL-3.0 section 5a)
+----------------------------------
+2026-11-22  Brazilian Portuguese (pt-BR) translation.
+2026-11-22  Settings backup on shared storage that survives a reinstall.
+2026-11-22  Discover: title search, where to watch, profiles and recommendations
+            (Cinemeta, Metahub, JustWatch, TMDB); Explore; watch-later and rewatch lists.
+2026-11-23  Home-screen picks with an off switch, "what to watch now?", search history.
+2026-11-28  Compact design, "For You" ranking with a replay test, title page.
+2026-12-04  Renamed to Emberpick: new package id (app.emberpick.launcher), new release
+            signing key, new update source, documentation rewritten.
+
+Third-party services
+--------------------
+Cinemeta (Stremio), Metahub, JustWatch (unofficial API) and TMDB are used over the
+network. This product uses the TMDB API but is not endorsed or certified by TMDB.
+Amazon, Fire TV and Fire OS are trademarks of Amazon.com, Inc.; Emberpick is not
+affiliated with Amazon.
