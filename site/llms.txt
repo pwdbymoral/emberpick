@@ -13,3 +13,7 @@
 
 ## Author
 - [Vinícius Varjão](https://vinimvarjao.forjacorp.com/en): website, bio and contact
+
+## Comparison
+- [Comparison with other tools](https://emberpick.forjacorp.com/compare/): sourced, with the maintainer's disclosure
+- [Comparação (pt-BR)](https://emberpick.forjacorp.com/pt-br/comparar/)
